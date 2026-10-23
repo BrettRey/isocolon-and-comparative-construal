@@ -25,4 +25,12 @@ The coding page's questions and options (`rater_app/`), which the coders already
 
 ## Lifting the seal
 
-When both coders have finished: copy the sealed files back over their public versions (or push the branch), commit, and record the lift in `DECISIONS.md`. Until then, don't push the branch `sealed-2026-10-23` or `git push --all`.
+When both coders have finished:
+
+1. **Restore the passages in place, don't copy files over.** `DECISIONS.md`, `STATUS.md` and the two READMEs keep growing after the seal, so copying the sealed versions back would erase later entries. Replace each pointer ("[Sealed until the round-2 coding is complete ...]") in the current file with the matching text from the sealed copy.
+2. **Publish the sealed copies unchanged** in a folder of their own (for example `prereg/sealed-2026-10-23/`), so anyone can check them against the fingerprints above. They're the evidence; the restored passages are for reading.
+3. **The held-back scripts and summaries** (`sim_coding.R`, `sim_coding_v4.R` and their summaries) haven't changed in place: remove their lines from `.gitignore` and commit them. Check their fingerprints first.
+4. Optionally push the branch `sealed-2026-10-23` as a second record. Don't merge it into `main`.
+5. Record the lift in `DECISIONS.md`.
+
+Until then, don't push the branch `sealed-2026-10-23` or run `git push --all`.

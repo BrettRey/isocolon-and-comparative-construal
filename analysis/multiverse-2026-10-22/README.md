@@ -61,3 +61,15 @@ Prompted by Harris (2026: 119-120, 124), whose corrective chiasmi (*X in terms o
 ## Contrastive-frame markers (added 2026-10-23)
 
 The C&F abstract (v1-v3) said most labelled antitheses use contrastive constructions, with no count behind it. `frame_markers.py` (output `frame_markers.txt`) counts pairs whose units contain a negator, *instead*, *rather than* or *than*: antithesis 277 of 358 (77%), contrast 99 of 268 (37%), all other relations 15%. Among antithesis pairs: negation 172, *than* 89, *instead* 32, *rather than* 17 (pairs can have several). This counts markers, not constructions (negation anywhere in a unit counts; *than* includes *other than*), so it's an upper bound on frame use. Exploratory.
+
+## Size-only length arm (added 2026-10-23)
+
+The 2026-10-21 discussion (DECISIONS 2026-10-22) showed the length fork is two estimands: the paper's mean+max log-length terms and the joint length bins adjust length balance away, so they estimate balance given the lengths. `size_only_arm.py` adds the third arm: dummies for bins of the pair's mean word count and nothing for imbalance, so length balance stays inside the estimand. Same specs, targets, estimator and clustered intervals as `real_grid.py`; 500 reference draws (seed 20261025). Outputs `size_only_arm.tsv`, `size_only_contrasts.tsv`, manifest.
+
+- **The arm is unbiased under a size-matched null.** Non-target pairs sampled to the target's mean-length profile give −0.06 to +0.05 points on every spec.
+- **Antithesis is modestly positive when length balance counts.** eRST units +1.8 [0.3, 3.3]; the attribute and sentence-bounded rules +1.7 to +2.0; the constituent rules +0.4 (raw [−1.2, 1.9], baseline-adjusted [−0.9, 1.7]). Under the paper's adjustment the same rules give −0.3 to +0.4.
+- **That difference is length balance.** The length part alone is +2.5 [0.1, 4.9] for antithesis (−0.2 under the paper's adjustment, consistent with the manuscript's mean-only isocolon column, +2.7). Non-target pairs with the antithesis pairs' exact length profile would score +2.8 under this arm, so the antithesis pairs' balance is about what their unit lengths alone produce (−1.0 beyond that profile).
+- **The broad family rises more:** +6.8 [6.0, 7.6] on eRST units (paper 4.2), +4.1 to +6.8 across rules.
+- **The within-family gap holds and widens:** antithesis against contrast, list and disjunction is −4.7 [−6.5, −2.9] on eRST units (paper's adjustment −3.3) and −4.3 [−5.9, −2.7] on the baseline-adjusted best constituent.
+
+Reading: "antithesis doesn't differ from other pairs" is true of balance given the lengths, not of overall balance, where antithesis pairs are slightly more balanced than other pairs of the same size, through length alone. The robust result across all three arms is the gap below the rest of the comparison family.

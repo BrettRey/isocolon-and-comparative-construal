@@ -1,0 +1,41 @@
+k	doc	row	marker	frames_opposition	note
+1	GUM_fiction_frankenstein	9035	no	yes	negation forms the prohibited side against the permitted one
+2	GUM_fiction_pag	9393	n't	yes	not so much X as Y
+3	GUM_court_crash	7548	not	unclear	negation inside the first unit; its relation to the second unit's claim is unclear
+4	GUM_whow_procrastinating	17700	rather than	yes	X rather than Y
+5	GUM_podcast_movie	12885	instead	yes	X instead of Y
+6	GUM_essay_privatization	8604	instead	yes	instead of X, Y
+7	GUM_reddit_card	13200	not	yes	not X but Y
+8	GUM_academic_librarians	1243	not	yes	not X but Y
+9	GUM_speech_maiden	14251	not	yes	not X but Y
+10	GUM_textbook_labor	2724	than	yes	comparative across the units
+11	GUM_speech_destiny	14018	not	yes	not X but Y
+12	GUM_court_equality	7605	n't	yes	negated claim corrected by the second unit
+13	GUM_letter_conference	10780	than	yes	comparative across the units
+14	GUM_podcast_library	12629	not	yes	X, not Y
+15	GUM_interview_licen	10278	than	yes	comparative across the units
+16	GUM_fiction_oversite	9326	n't	yes	affirmed clause against negated clause
+17	GUM_podcast_muskoka	12904	n't	yes	affirmed clause against negated clause
+18	GUM_essay_tools	1814	n't	no	rhetorical-question negation; the opposition is carried by other words
+19	GUM_speech_maiden	14208	n't	yes	not X but Y
+20	GENTLE_threat_dillard	1106	instead	yes	X instead of Y
+21	GUM_academic_art	4843	no	yes	absence of prior work set against this paper's contribution
+22	GUM_vlog_pizzeria	16111	no	yes	response particle rejecting a prior claim, replaced by the second unit
+23	GUM_textbook_spacetime	15181	not	yes	not X but Y
+24	GUM_vlog_college	15480	n't	yes	not X; just Y
+25	GUM_interview_licen	10289	than	yes	comparative across the units
+26	GUM_whow_packing	17557	instead	yes	X instead of Y
+27	GUM_conversation_family	6822	n't	yes	not X; just Y
+28	GUM_textbook_governments	2664	not, instead	yes	not X. Instead, Y
+29	GUM_academic_census	4879	instead	yes	instead relates the second unit to the first
+30	GUM_reddit_card	13225	n't	no	negation describes a fact inside the first unit; not the frame of the opposition
+31	GUM_whow_arrogant	17006	n't	yes	don't X; just Y
+32	GUM_conversation_risk	1467	no	no	conversational answer to an earlier question; second unit asks something else
+33	GUM_whow_mice	4783	not	no	negation inside the second unit belongs to a comparison with a third party
+34	GUM_essay_system	3624	n't	yes	not X; just Y
+35	GUM_interview_chomsky	9922	never	yes	negated clause against affirmed clause
+36	GUM_whow_languages	17520	not, than	yes	try not to X; just Y (the than is incidental)
+37	GUM_reddit_monsters	4298	n't	yes	denial of the first unit's presupposition
+38	GUM_textbook_artwork	14744	no	yes	no X but Y
+39	GUM_reddit_social	13652	n't	yes	not obligatory set against should
+40	GUM_conversation_family	6807	not	yes	X. Not Y

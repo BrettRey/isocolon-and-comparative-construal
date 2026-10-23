@@ -1,0 +1,14 @@
+{
+  "seed": 20261025,
+  "reference_reps": 500,
+  "size_bins_on": "ceil(mean word count) with sim_spans.BINS",
+  "sha256": {
+    "size_only_arm.py": "81589dca513e440711321f2f324aa94cf2d847bf32d1cccd088ad54eef7db700",
+    "real_grid.py": "e1d68f1b1d3463beaa9f8bc154dac87724fd284493d436816dbf365dd1940a81",
+    "pair_cache.tsv": "f69463cbb7642c073668aa17f0c371b71f55ee6e0346939a430deb5a2680e833"
+  },
+  "output_sha256": {
+    "size_only_arm.tsv": "cef7fb2da2bd1cabc7a14c9d776f9606f65ff5bea491c04fd1397637582ec27b",
+    "size_only_contrasts.tsv": "8262d5ff0dc7ca91bf73b21901a6543f422fe98bec22118d4b2888458b4a925c"
+  }
+}

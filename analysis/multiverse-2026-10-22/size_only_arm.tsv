@@ -1,0 +1,19 @@
+target	target_n	spec	length_adjustment	estimate	ci_low	ci_high	size_reference	size_reference_sd	size_coverage	length_profile_reference	length_profile_coverage	beyond_length_profile
+adversative-antithesis	358	eRST units	size only (mean-length bins)	1.7705	0.2840	3.2570	0.0062	0.7146	1.0000	2.7657	1.0000	-0.9952
+adversative-antithesis	358	eRST units: length part	size only (mean-length bins)	2.4851	0.0613	4.9088	-0.0110	1.3641	1.0000	5.1329	1.0000	-2.6479
+adversative-antithesis	358	eRST units: syntax part	size only (mean-length bins)	1.3343	-0.5217	3.1902	0.0528	0.8239	1.0000	1.4453	1.0000	-0.1110
+adversative-antithesis	358	attribute extension	size only (mean-length bins)	1.6574	0.2346	3.0802	-0.0390	0.7544	1.0000	2.7873	1.0000	-1.1299
+adversative-antithesis	358	attribute extension + comma	size only (mean-length bins)	1.7356	0.3115	3.1597	-0.0143	0.7261	1.0000	2.8234	1.0000	-1.0878
+adversative-antithesis	358	sentence-bounded	size only (mean-length bins)	2.0352	0.5497	3.5208	-0.0087	0.7406	1.0000	1.8464	1.0000	0.1889
+adversative-antithesis	358	sentence-bounded: syntax part	size only (mean-length bins)	1.4553	-0.1894	3.1001	-0.0042	0.6569	1.0000	1.0453	1.0000	0.4101
+adversative-antithesis	358	best constituent, raw	size only (mean-length bins)	0.3572	-1.2292	1.9435	0.0003	0.8119	1.0000	1.7316	1.0000	-1.3744
+adversative-antithesis	358	best constituent, baseline-adjusted	size only (mean-length bins)	0.3898	-0.8811	1.6607	-0.0304	0.6408	1.0000	0.4479	1.0000	-0.0581
+broad family	2514	eRST units	size only (mean-length bins)	6.7489	5.9508	7.5469	-0.0004	0.2932	1.0000	4.7405	0.9968	2.0084
+broad family	2514	eRST units: length part	size only (mean-length bins)	6.2071	5.1752	7.2391	-0.0576	0.5083	1.0000	9.0907	0.9968	-2.8836
+broad family	2514	eRST units: syntax part	size only (mean-length bins)	8.5076	7.4289	9.5863	0.0052	0.3140	1.0000	2.2240	0.9968	6.2836
+broad family	2514	attribute extension	size only (mean-length bins)	6.6577	5.8677	7.4477	-0.0027	0.3075	1.0000	4.6606	0.9968	1.9971
+broad family	2514	attribute extension + comma	size only (mean-length bins)	6.6654	5.8731	7.4577	0.0029	0.2976	1.0000	4.6520	0.9968	2.0134
+broad family	2514	sentence-bounded	size only (mean-length bins)	4.1112	3.3826	4.8398	-0.0092	0.3146	1.0000	2.8533	0.9968	1.2579
+broad family	2514	sentence-bounded: syntax part	size only (mean-length bins)	4.8198	3.9882	5.6514	0.0049	0.2537	1.0000	1.6662	0.9968	3.1536
+broad family	2514	best constituent, raw	size only (mean-length bins)	6.0170	5.0184	7.0157	0.0046	0.3251	1.0000	2.8085	0.9968	3.2085
+broad family	2514	best constituent, baseline-adjusted	size only (mean-length bins)	4.9739	4.1367	5.8110	-0.0066	0.2549	1.0000	0.6142	0.9968	4.3596

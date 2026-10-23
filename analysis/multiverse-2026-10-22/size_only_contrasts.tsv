@@ -1,0 +1,3 @@
+comparison	rule	length_adjustment	n_pairs	estimate_points	ci_low	ci_high
+antithesis vs rest of broad family	eRST units	size only (mean-length bins)	2514	-4.6934	-6.4897	-2.8970
+antithesis vs rest of broad family	best constituent, baseline-adjusted	size only (mean-length bins)	2514	-4.2782	-5.8791	-2.6772
