@@ -1,0 +1,10 @@
+{
+  "seed": 20261023,
+  "reps": 1000,
+  "spline_df": 4,
+  "null": "exact word counts capped at 20",
+  "sha256": {
+    "sim_spline_null.py": "cb0e6761d2552a5c8caf36750d1253415390d1a23ec248117eb2c2e01d6e3e9e",
+    "pair_cache.tsv": "f69463cbb7642c073668aa17f0c371b71f55ee6e0346939a430deb5a2680e833"
+  }
+}

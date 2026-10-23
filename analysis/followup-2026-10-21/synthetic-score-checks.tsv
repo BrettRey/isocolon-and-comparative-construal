@@ -1,0 +1,7 @@
+case	word_len_1	word_len_2	word_token_balance	length_score	syntax_score	lemma_sequence_similarity	content_lemma_jaccard	lexical_score	isocolon_score
+exact_repetition	3.0	3.0	1.0	1.0	1.0	1.0	1.0	1.0	1.0
+same_syntax_different_lemmas	3.0	3.0	1.0	0.9667	1.0	0.0	0.0	0.0	0.8367
+shared_function_word_only	3.0	3.0	1.0	0.9697	1.0	0.3333	0.0	0.1667	0.8629
+same_lemmas_reordered	3.0	3.0	1.0	1.0	0.3333	0.3333	1.0	0.6667	0.65
+template_preserved_extra_tokens	3.0	6.0	0.5	0.5088	0.5	0.5	0.5	0.5	0.5035
+punctuation_only	0.0	0.0	0.0	0.0	1.0	1.0	0.0	0.5	0.525

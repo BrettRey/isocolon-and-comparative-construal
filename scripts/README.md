@@ -18,7 +18,7 @@ Current scripts:
 - `score_gum_isocolon.py`: scores adjacent eRST relation pairs for length balance, syntactic sequence similarity, lexical parallelism, and a first-pass composite isocolonicity score.
 - `fake_data_simulation.py`: simulates known relation effects over the real adjacent-pair design matrix and checks whether a document-adjusted analysis recovers them under different target definitions, effect sizes, and label-error rates.
 - `fit_observed_isocolon.py`: fits transparent observed-data baselines for broad, narrow, and individual relation targets across the composite score and subscales, with the same document-adjusted control set used in the fake-data simulation.
-- `relation_effect_atlas.py`: estimates document-adjusted effects for every sufficiently frequent eRST original relation label and plots the largest positive and negative relation-label effects.
+- `relation_effect_atlas.py`: estimates document-adjusted effects for every sufficiently frequent eRST original relation label, with document-clustered 95% intervals (plain least-squares intervals before 2026-10-23), and plots the largest positive and negative relation-label effects.
 - `fit_relation_shrinkage.py`: fits a single document-adjusted ridge/shrinkage model for all sufficiently frequent eRST original relation labels, approximating partial pooling across relation effects.
 - `validate_isocolon_score.py`: checks the computed score against gold eRST `syn-prl` signals, writes AUC/threshold summaries with approximate AUC intervals, and exports high/low example rows for qualitative inspection.
 - `genre_sensitivity.py`: estimates target effects separately by genre, using the same document-adjusted controls where each genre has enough target and comparison rows.

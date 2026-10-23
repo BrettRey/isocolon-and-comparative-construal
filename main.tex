@@ -11,46 +11,43 @@
 }
 
 \title{Isocolon, parison, and comparable-set construal:\\ A corpus test of formal balance}
+% Authors agreed by Brett 2026-10-22; order to agree with Cathal and Rency.
+% Cathal Twomey's affiliation from his CV on maynoothuniversity.ie
+% ("Lecturer, Music and its Sources (Maynooth University), 2025–present"); confirm with him.
 \author{Brett Reynolds \orcidlink{0000-0003-0073-7195}%
 \thanks{Contact: \href{mailto:brett.reynolds@humber.ca}{brett.reynolds@humber.ca}}\\
-Humber Polytechnic \& University of Toronto}
+Humber Polytechnic \& University of Toronto
+\and Cathal Twomey\\
+Maynooth University
+\and Rency Luan\\
+University of Waterloo}
 \date{\today}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Isocolon is usually discussed as a figure of balanced cola, but its
-rhetorical interest comes from a stronger idea: balanced form can help two
-units look comparable. A corpus can't test that reader-response claim
-directly. It can test a narrower textual claim: if writers use balanced
-form to present adjacent units as comparable co-members, then measurable
-formal balance should cluster in the discourse relations that invite that
-presentation.
+This paper tests whether adjacent stretches of text are more formally
+balanced when their discourse relation invites comparison or
+co-ordination. We measure similarities in length, surface syntax, and
+lexical material for 17,912 adjacent relation pairs from 301 documents
+across 24 genres in GUM and GENTLE. Comparison and co-ordination pairs
+score 4.2 points higher than other pairs on a 0--100 composite scale, or
+about 0.28 standard deviations, after adjustment for document, span
+length, and other textual features.
 
-This paper tests that claim in the Georgetown University Multilayer corpus
-(GUM) with enhanced Rhetorical Structure Theory (eRST) annotations. The
-analysis scores 17,912 adjacent relation pairs from 301 documents across
-24 genres. The composite formal-balance score combines three subscores:
-\term{isocolon}, length balance; \term{parison}, surface syntactic
-parallelism; and \term{lexical echo}, lemma-sequence similarity plus
-content-lemma overlap.
+The association is strongest for lists and disjunctions, where grammatical
+co-ordination also favours parallel form. Contrast retains a smaller
+positive association within adversative relations. Syntactic parallelism
+(\term{parison}) accounts for most of the adjusted composite difference.
+Length balance (\term{isocolon}) is positive with mean-length controls, but
+the association shrinks when maximum length is also held constant.
+Relations annotated as antithesis show little difference from the
+baseline, and concession scores lower.
 
-The broad target family of comparison and co-ordination relations scores
-4.2 points higher than the non-target baseline on a 0--100 reporting
-scale, about 0.28 standard deviations. The largest effects come from
-\mention{joint-list} and \mention{joint-disjunction}, where co-ordination
-makes parallel form grammatically cheap. The cleaner non-enumerative
-evidence comes from \mention{adversative-contrast}, which remains positive
-inside an adversative-only comparison. The main controlled signal is
-parison.
-
-Length balance appears under mean-only conditioning, but it
-contributes little to the main composite estimate once maximum length is
-also controlled. The eRST antithesis label sits near zero, and concession
-is negative. The result supports a modest textual claim: formal balance,
-especially parison, belongs to the profile of some comparable-set
-relations, but relation names don't guarantee classical figures.
+The results identify syntactic parallelism as the main corpus correlate of
+these comparative and co-ordinative relations. Whether balanced form
+changes readers' interpretations remains an experimental question.
 \end{abstract}
 
 \section{Introduction}
@@ -84,7 +81,7 @@ Structure Theory (eRST) annotations because they provide genre-diverse
 texts, discourse-relation labels, and signal annotation
 \citep{zeldes2017GUMCorpus,zeldesEtAl2025eRST}.
 
-I use a constructed composite formal-balance score to make that comparison.
+We use a constructed composite formal-balance score to make that comparison.
 For every adjacent pair, the composite formal-balance score measures how
 much the two units resemble each other in length, surface syntax, and
 lexical material. It's graded, not binary: high values of the composite
@@ -131,11 +128,8 @@ A pair can be close in length without being syntactically
 parallel, and it can be syntactically parallel without being closely
 balanced in length. The classical tradition links both to comparison and
 contrast because similar form can make two units cohere as an
-argumentative set \citep{fahnestock2011RhetoricalStyle}.\footnote{I
-approach these terms as a corpus linguist with recent rhetorical reading.
-That outsider position matters: the Greek terms motivate hypotheses, but
-the corpus tests the mappings. Less formally, this study stays suspicious of
-its own Greek.}
+argumentative set \citep{fahnestock2011RhetoricalStyle}.\footnote{The Greek terms motivate hypotheses here; the corpus tests the
+mappings.}
 
 A figure can help make a relation salient without being
 obligatory whenever the relation is present. For the corpus test, uneven
@@ -146,7 +140,15 @@ The same point motivates computational work on rhetorical figures.
 \textcite{harrisDimarco2017RhetoricalFiguresComputation} argue that
 figural form is often iconically related to discourse function, so
 surface patterning can provide evidence about pragmatic and argumentative
-actions. \textcite{harrisEtAl2018AnnotationSchemeRhetoricalFigures}
+actions.\footnote{A musical setting can add iconic figuration that the
+poet's text lacks. In Handel's \textit{Semele}, the air \enquote{Myself I
+shall adore} is sung as Semele gazes into a mirror that Juno has enchanted.
+The music first sets the two clauses in one order and later reverses them:
+\enquote{Myself I shall adore, If I persist in gazing [\ldots] If I persist
+in gazing, Myself I shall adore}. \textcite[386--91]{twomey2020CatchSong}
+calls the result \enquote{musically imposed antimetabolic chiastic parison}
+and reads it as \enquote{large-scale word-painting: a statement followed by
+its own mirror image}.} \textcite{harrisEtAl2018AnnotationSchemeRhetoricalFigures}
 develop an annotation scheme for figures in part because figure
 identification requires attention to both formal regularity and
 rhetorical role. \textcite{lawrenceEtAl2017HarnessingRhetoricalFigures}
@@ -242,7 +244,7 @@ reports the full extraction counts.
 
 \subsection{Three measures of formal balance}
 
-For each pair, I computed three surface measures. First,
+For each pair, we computed three surface measures. First,
 \term{isocolon} measures length balance over token, character,
 and estimated syllable length. Second, \term{parison} measures
 similarity in dependency and lexical-category profiles. Third,
@@ -410,7 +412,7 @@ punctuation, mean length, and maximum length. Document controls mean that,
 where possible, target and non-target pairs are compared inside the same
 text.
 
-For readability, I report effects as score-point differences on a 0--100
+For readability, we report effects as score-point differences on a 0--100
 version of the composite formal-balance scale, where a pair sits near 0
 when its two units share little measurable form, with different lengths,
 structures, and words, and near 100 when they match closely on length,
@@ -514,7 +516,7 @@ already shows. It remains worth modelling because the estimate stays positive
 after accounting for related pairs within documents and under the robustness
 checks below.
 
-I estimate these differences with ordinary least squares regression. In
+We estimate these differences with ordinary least squares regression. In
 plain terms, it reports the average gap in balance between target and
 non-target pairs that are otherwise alike, holding the controls (document,
 length, punctuation, sentence adjacency, and explicitness) constant, so the
@@ -611,7 +613,7 @@ The individual labels explain the difference.
 effect of 2.4 points.
 \mention{adversative-antithesis} is near zero at 0.4 points, with an
 interval that crosses zero, so the estimate is compatible with no adjusted
-difference. I read this as a mismatch between a
+difference. We read this as a mismatch between a
 discourse-relation label and the classical figure. It gives no evidence
 against antithesis as a rhetorical resource.
 \mention{adversative-concession} is negative at -1.4 points, meaning that
@@ -738,7 +740,7 @@ syntactic parallelism as a discourse signal; the label name abbreviates
 \mention{syntactic parallelism}. Those labels give a small
 check on formal parallelism, not on rhetorical force.
 
-I report the area under the receiver-operating characteristic curve (AUC)
+We report the area under the receiver-operating characteristic curve (AUC)
 because it has a plain ranking interpretation that needs no statistical
 background \citep{hanleyMcNeil1982ROCArea}. Imagine drawing two pairs at
 random: one that annotators marked with a \mention{syn-prl} parallelism
@@ -783,8 +785,8 @@ validate rhetorical function itself.
 Appendix~\ref{app:validation-details} gives the full AUC table and
 precision/recall figure.
 
-The qualitative audit supplies a pilot rhetorical-function check. I coded
-80 candidate pairs in a single-author, non-blind audit; row strata and
+The qualitative audit supplies a pilot rhetorical-function check. One of
+us (BR) coded 80 candidate pairs in a single-coder, non-blind audit; row strata and
 composite formal-balance values were visible. Automated reviews only
 flagged borderline cases after coding. The audit isn't
 interrater-reliability evidence. It identifies false-positive classes and
@@ -894,6 +896,22 @@ These rows support the label-mismatch interpretation, but they're too few
 to separate label mismatch from a second possibility: genuine semantic
 antitheses may be expressed through opposition instead of lexical
 overlap or surface parallelism.
+
+\textcite[17--20, 23]{fahnestock2004PreservingFigure} followed scientific
+arguments from research reports into the accommodations written for wider
+audiences. The reports seemed to avoid succinct syntactic figuration. An
+accommodation sometimes tightened a figure the report had stated loosely,
+or recast as a verbal figure a point the report had made without one,
+though tightening could also subtly alter the argument.
+
+That makes the second possibility a live one for GUM. An annotator's
+\mention{adversative-antithesis} label may pick out a real opposition that
+the writer didn't present as a balanced figure, so the label can be
+accurate about the relation and still be a poor proxy for the figure.
+Coding the labelled pairs separately for semantic opposition and classical
+antithesis can test that in the existing texts. GUM holds one version of
+each text, though, so it can't show whether another version would figure
+the same opposition more tightly.
 
 A targeted follow-up will code all 358 eRST
 \mention{adversative-antithesis} rows for three judgments: classical
@@ -1015,7 +1033,7 @@ label-crosswalk judgments.
 \section*{Acknowledgements}
 
 Drafting, coding, and revision benefited from generative-AI assistance. All
-content has been reviewed and revised by the author, who takes full
+content has been reviewed and revised by the authors, who take full
 responsibility for the final text.
 
 \clearpage

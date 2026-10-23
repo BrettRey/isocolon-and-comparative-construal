@@ -1,0 +1,79 @@
+{
+  "versions": {
+    "python": "3.12.9 (main, Feb 12 2025, 15:09:19) [Clang 19.1.6 ]",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "seed": 20261021,
+  "synthetic": [
+    {
+      "scenario": "full_rank",
+      "n": 240,
+      "permutations": 30,
+      "control_columns": 18,
+      "control_rank": 18,
+      "existing_min_points": 4.879678059174442,
+      "existing_max_points": 4.879678059174444,
+      "reference_min_points": 4.879678059174442,
+      "reference_max_points": 4.879678059174446
+    },
+    {
+      "scenario": "constant_and_redundant",
+      "n": 240,
+      "permutations": 30,
+      "control_columns": 18,
+      "control_rank": 15,
+      "existing_min_points": 4.749572742444333,
+      "existing_max_points": 5.050565378556634,
+      "reference_min_points": 4.911449677285003,
+      "reference_max_points": 4.911449677285007
+    }
+  ],
+  "n_designs": 37,
+  "n_rank_deficient_designs": 7,
+  "n_estimates": 357,
+  "n_independent_lstsq_checks": 44,
+  "max_lstsq_error": 5.3915205633359164e-15,
+  "scorer": {
+    "exhaustive_sequence_pairs": 3844,
+    "exhaustive_ceiling_violations": 0,
+    "observed_positive_word_length_pairs": 17912,
+    "observed_empty_word_spans": 0,
+    "observed_ceiling_violations": 0,
+    "token_balance_identity_max_error": 1.1102230246251565e-16,
+    "stored_composite_rounding_max_error": 9.00000000000345e-05,
+    "syn_prl_flag_count": 79,
+    "function_word_example": {
+      "case": "shared_function_word_only",
+      "word_len_1": 3.0,
+      "word_len_2": 3.0,
+      "word_token_balance": 1.0,
+      "length_score": 0.9697,
+      "syntax_score": 1.0,
+      "lemma_sequence_similarity": 0.3333,
+      "content_lemma_jaccard": 0.0,
+      "lexical_score": 0.1667,
+      "isocolon_score": 0.8629
+    },
+    "empty_span_example": {
+      "case": "punctuation_only",
+      "word_len_1": 0.0,
+      "word_len_2": 0.0,
+      "word_token_balance": 0.0,
+      "length_score": 0.0,
+      "syntax_score": 1.0,
+      "lemma_sequence_similarity": 1.0,
+      "content_lemma_jaccard": 0.0,
+      "lexical_score": 0.5,
+      "isocolon_score": 0.525
+    }
+  },
+  "source_hashes": {
+    "data/derived/gum_erst_adjacent_isocolon_scores.tsv": "82f6d915f6fee557b30dffcbf738b95fd82cb818ade7ed035395bc8fefff2f45",
+    "scripts/fit_robustness_checks.py": "f86ae3da0a840305ed1e6feb6d43034d4dd83f289c48306e4f597e2f37d45019",
+    "scripts/score_gum_isocolon.py": "2f28b2ba8c7ba9acced0504a8f2548dc33d7ad81a27c9057c1636125260761a0"
+  }
+}

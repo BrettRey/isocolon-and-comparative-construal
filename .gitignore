@@ -42,3 +42,19 @@ LDC*/
 
 # Correspondence drafts (collaborator addresses, unsent drafts)
 correspondence/
+
+# Submission drafts and venue records (unsent abstracts, venue strategy)
+submission/
+
+# Regenerable analysis intermediates (rebuild with the scripts beside them)
+analysis/fake-data-2026-10-22/cache/
+analysis/fake-data-2026-10-22/results/*draws*.tsv
+
+# Sealed until the round-2 coding is complete (see PREREGISTRATION-SEAL.md); publish unchanged afterwards
+sealed/
+analysis/fake-data-2026-10-22/sim_coding.R
+analysis/fake-data-2026-10-22/sim_coding_v4.R
+analysis/fake-data-2026-10-22/results/coding_summary.tsv
+analysis/fake-data-2026-10-22/results/coding_v4_summary.tsv
+analysis/fake-data-2026-10-22/results/sim_coding_manifest.json
+analysis/fake-data-2026-10-22/results/coding*run.log

@@ -1,0 +1,12 @@
+strict {'AA': '6/358 (1.7%)', 'contrast': '3/268 (1.1%)', 'broad_other': '18/1888 (1.0%)', 'other': '96/15398 (0.6%)'}
+pron {'AA': '7/358 (2.0%)', 'contrast': '4/268 (1.5%)', 'broad_other': '25/1888 (1.3%)', 'other': '149/15398 (1.0%)'}
+examples (strict):
+('AA', 'GENTLE_syllabus_opensource', '900', [('course', 'use')])
+('contrast', 'GENTLE_syllabus_opensource', '929', [('late', 'week')])
+('AA', 'GUM_academic_epistemic', '5042', [('elsevier', 'publication')])
+('AA', 'GUM_conversation_blacksmithing', '6553', [('put', 'shoe')])
+('contrast', 'GUM_news_worship', '12269', [('ancient', 'religion')])
+('AA', 'GUM_podcast_muskoka', '12904', [('release', 'salary')])
+('AA', 'GUM_textbook_sociology', '15163', [('culture', 'own')])
+('contrast', 'GUM_voyage_cleveland', '16366', [('city', 'cleveland')])
+('AA', 'GUM_whow_procrastinating', '17646', [('dog', 'walk')])

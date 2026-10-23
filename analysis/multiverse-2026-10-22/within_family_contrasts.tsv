@@ -1,0 +1,9 @@
+comparison	rule	length_adjustment	n_pairs	estimate_points	ci_low	ci_high
+antithesis vs rest of broad family	eRST units	two log-length terms	2514	-3.33	-4.64	-2.03
+antithesis vs rest of broad family	eRST units	joint length bins	2514	-3.35	-4.65	-2.04
+antithesis vs rest of broad family	best constituent, baseline-adjusted	two log-length terms	2514	-4.16	-5.76	-2.57
+antithesis vs rest of broad family	best constituent, baseline-adjusted	joint length bins	2514	-4.08	-5.69	-2.47
+antithesis vs adversative-contrast	eRST units	two log-length terms	626	-1.94	-4.44	0.56
+antithesis vs adversative-contrast	eRST units	joint length bins	626	-1.41	-4.15	1.33
+antithesis vs adversative-contrast	best constituent, baseline-adjusted	two log-length terms	626	-3.02	-6.96	0.91
+antithesis vs adversative-contrast	best constituent, baseline-adjusted	joint length bins	626	-2.08	-6.11	1.94

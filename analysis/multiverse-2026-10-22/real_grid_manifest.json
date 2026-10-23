@@ -1,0 +1,11 @@
+{
+  "seed": 20261024,
+  "reference_reps": 500,
+  "reference": "non-target pairs sampled to the target's exact word-count profile, capped at 20",
+  "sha256": {
+    "real_grid.py": "e1d68f1b1d3463beaa9f8bc154dac87724fd284493d436816dbf365dd1940a81",
+    "pair_cache.tsv": "f69463cbb7642c073668aa17f0c371b71f55ee6e0346939a430deb5a2680e833",
+    "sim_spans.py": "b44af3eda8a78d9b167005c138e2bcad0778baa0972819b923c2f2730ec36dfa"
+  },
+  "output_sha256": "47b42a4adf6bda393b0b55c4d4c0400ad3f018ddeb3419b566ed0cb819c4f4fa"
+}

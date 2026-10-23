@@ -1,0 +1,27 @@
+{
+  "seed": 20261022,
+  "r_null": 1000,
+  "r_plant": 500,
+  "fractions": "0.1,0.2,0.3",
+  "n_target": 358,
+  "frame_rows": 17554,
+  "plantable_rows": 5787,
+  "length_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    11,
+    15,
+    10000
+  ],
+  "exact_match_cap": 20,
+  "exact_match_profile_coverage": 1.0,
+  "sha256": {
+    "sim_spans.py": "b44af3eda8a78d9b167005c138e2bcad0778baa0972819b923c2f2730ec36dfa",
+    "pair_cache.tsv": "f69463cbb7642c073668aa17f0c371b71f55ee6e0346939a430deb5a2680e833"
+  }
+}

@@ -66,6 +66,8 @@ def effect_for_label(
     label: str,
     outcome: str,
     df: int,
+    clusters: np.ndarray,
+    n_clusters: int,
 ) -> dict[str, object] | None:
     target = frame["orig_label"].eq(label).astype(float).to_numpy()
     target_n = int(target.sum())
@@ -79,8 +81,12 @@ def effect_for_label(
     y_resid = y_resids[outcome]
     estimate = float((target_resid @ y_resid) / denom)
     residuals = y_resid - target_resid * estimate
-    sigma2 = float((residuals @ residuals) / df)
-    se = float(np.sqrt(sigma2 / denom))
+    # Document-clustered (CR1) standard error: pairs from one document aren't independent.
+    n = len(frame)
+    k = n - df
+    scores = np.bincount(clusters, weights=target_resid * residuals, minlength=n_clusters)
+    correction = n_clusters / (n_clusters - 1) * (n - 1) / (n - k)
+    se = float(np.sqrt((scores @ scores) / denom**2 * correction))
     target_mask = target.astype(bool)
     return {
         "outcome": outcome,
@@ -103,6 +109,7 @@ def effect_for_label(
 
 def relation_atlas(frame: pd.DataFrame, min_n: int) -> list[dict[str, object]]:
     q_controls, y_resids, df = residualized_outcomes(frame)
+    clusters, docs = pd.factorize(frame["doc"])
     labels = sorted(
         label
         for label, count in frame["orig_label"].value_counts().items()
@@ -111,7 +118,7 @@ def relation_atlas(frame: pd.DataFrame, min_n: int) -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
     for label in labels:
         for outcome in OUTCOMES:
-            result = effect_for_label(frame, q_controls, y_resids, label, outcome, df)
+            result = effect_for_label(frame, q_controls, y_resids, label, outcome, df, clusters, len(docs))
             if result is not None:
                 rows.append(result)
     return rows
