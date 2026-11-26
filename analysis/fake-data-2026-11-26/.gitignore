@@ -1,2 +1,4 @@
 cache/
 results/sim_coded_draws_*.tsv
+results/stage2_draws_*.tsv
+stage2-return.md

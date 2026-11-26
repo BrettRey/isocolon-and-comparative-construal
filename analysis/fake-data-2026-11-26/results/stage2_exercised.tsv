@@ -1,0 +1,37 @@
+arm	reference	compared	share_differs	exercised
+S_unit_composite_noconstruction	P_unit_composite	13967	0.997136106536837	yes
+S_unit_composite_q5	P_unit_composite	13960	0.997134670487106	yes
+S_unit_composite_size	P_unit_composite	13910	0.996836808051761	yes
+S_unit_composite_both	P_unit_composite	6522	0.999693345599509	yes
+S_unit_composite_either	P_unit_composite	6967	1	yes
+S_clause_composite_B	S_clause_composite_A	13967	0.997064509200258	yes
+S_clause_composite_C	S_clause_composite_A	13967	0.997136106536837	yes
+S_clause_composite_E	S_clause_composite_A	13966	0.992696548761277	yes
+S_clause_composite_Awide	S_clause_composite_A	13967	0.963628553017828	yes
+S_clause_composite_Ewide	S_clause_composite_A	13966	0.994056995560647	yes
+S_phrase_composite_B	S_phrase_composite_A	13968	0.996921534936999	yes
+S_phrase_composite_C	S_phrase_composite_A	13965	0.997135696383817	yes
+S_phrase_composite_E	S_phrase_composite_A	13966	0.992624946298153	yes
+S_phrase_composite_Awide	S_phrase_composite_A	13968	0.963631156930126	yes
+S_phrase_composite_Ewide	S_phrase_composite_A	13966	0.997135901475011	yes
+S_clause_composite_spansize	S_clause_composite_A	13907	0.996260875817933	yes
+S_unit_lensyn_noconstruction	P_unit_lensyn	13968	0.997136311569301	yes
+S_unit_lensyn_q5	P_unit_lensyn	13961	0.997134875725235	yes
+S_unit_lensyn_size	P_unit_lensyn	13909	0.99690847652599	yes
+S_unit_lensyn_both	P_unit_lensyn	6519	0.999693204479215	yes
+S_unit_lensyn_either	P_unit_lensyn	6968	1	yes
+S_clause_lensyn_B	S_clause_lensyn_A	13967	0.997064509200258	yes
+S_clause_lensyn_C	S_clause_lensyn_A	13967	0.997064509200258	yes
+S_clause_lensyn_E	S_clause_lensyn_A	13966	0.992768151224402	yes
+S_clause_lensyn_Awide	S_clause_lensyn_A	13967	0.963771747690986	yes
+S_clause_lensyn_Ewide	S_clause_lensyn_A	13966	0.994056995560647	yes
+S_phrase_lensyn_B	S_phrase_lensyn_A	13971	0.997065349652852	yes
+S_phrase_lensyn_C	S_phrase_lensyn_A	13968	0.997064719358534	yes
+S_phrase_lensyn_E	S_phrase_lensyn_A	13969	0.992769704345336	yes
+S_phrase_lensyn_Awide	S_phrase_lensyn_A	13971	0.963710543268198	yes
+S_phrase_lensyn_Ewide	S_phrase_lensyn_A	13969	0.99713651657241	yes
+S_clause_lensyn_spansize	S_clause_lensyn_A	13906	0.996548252552855	yes
+S_unit_composite_prior2.5	P_unit_composite	0	NA	not exercised by the fake data (glm has no prior; not in the Bayesian subset)
+S_unit_lensyn_prior2.5	P_unit_lensyn	0	NA	not exercised by the fake data (glm has no prior; not in the Bayesian subset)
+S_pooled_unit_composite_prior2.5	P_pooled_unit_composite	0	NA	not exercised by the fake data (glm has no prior; not in the Bayesian subset)
+S_pooled_unit_lensyn_prior2.5	P_pooled_unit_lensyn	0	NA	not exercised by the fake data (glm has no prior; not in the Bayesian subset)

@@ -1,0 +1,83 @@
+$classes
+  coder         class Freq
+1     A       context   94
+2     B       context   64
+3     A no opposition   90
+4     B no opposition  110
+5     A     opposites    6
+6     B     opposites   18
+7     A     q4 unsure    2
+8     B     q4 unsure    0
+
+$span_status
+  coder status Freq
+1     A scored  102
+2     B scored   82
+
+$linking_only
+  coder link_narrow link_wide
+1     A           2         3
+2     B           2         3
+
+$span_length_by_class
+  coder     class clause_words phrase_words
+1     A   context         6.25          3.5
+2     B   context         6.75          6.5
+3     A opposites         6.50          2.5
+4     B opposites         6.75          2.5
+
+$class_by_construction
+   coder          frame     class Freq
+1      A           none   context   39
+2      B           none   context   24
+3      A       negation   context   34
+4      B       negation   context   23
+5      A           than   context   12
+6      B           than   context    8
+7      A instead_rather   context    9
+8      B instead_rather   context    9
+9      A           none opposites    2
+10     B           none opposites    7
+11     A       negation opposites    2
+12     B       negation opposites    8
+13     A           than opposites    1
+14     B           than opposites    2
+15     A instead_rather opposites    1
+16     B instead_rather opposites    1
+
+$documents_of_opposites
+  coder doc
+1     A   5
+2     B  17
+
+$weighted_share
+  coder  n raw_share weighted_share
+A     A 64 0.0625000     0.06713287
+B     B 55 0.2181818     0.23698135
+
+$q6_by_label
+   coder      label  q6 Freq
+1      A antithesis       61
+2      B antithesis       71
+3      A      other       29
+4      B      other       39
+5      A antithesis  no   43
+6      B antithesis  no   38
+7      A      other  no   27
+8      B      other  no   15
+9      A antithesis yes   22
+10     B antithesis yes   17
+11     A      other yes   10
+12     B      other yes   12
+
+$rarer_class
+  coder conv
+1     A    6
+2     B   18
+
+                  id      status
+1 X_wordnet_antonyms exploratory
+2     X_no_edge_trim exploratory
+                                                                                                                                   note
+1 coder-independent antonym classification (WordNet direct antonyms between content-word lemmas of the two terms): nltk isn't installed
+2                                                          spans without edge trimming: needs a no-trim variant of term_spans.spans_for
