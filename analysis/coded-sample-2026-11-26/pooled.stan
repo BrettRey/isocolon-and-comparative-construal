@@ -22,6 +22,11 @@ data {
   array[N] int<lower=1, upper=G> g;
   array[N, C] int<lower=0, upper=4> R;
   real<lower=0> prior_b_sd;
+  real<lower=0> prior_acc_sd;   // SD of the four accuracy priors: 1, or 2 in the sensitivity arm
+  vector[C] mu_fa;              // accuracy prior centres, per coder (coded_fit.R, CF_PRIOR_MU)
+  vector[C] mu_dsens;
+  vector[C] mu_fc;
+  vector[C] mu_dconv;
 }
 parameters {
   real a0;
@@ -48,10 +53,10 @@ model {
   gam ~ normal(0, prior_b_sd);
   tau ~ normal(0, 1);
   zg ~ std_normal();
-  fa ~ normal(-1.4, 1);      // P(report opposition | none) centred near 0.2
-  dsens ~ normal(2.5, 1);    // P(report opposition | opposition) centred near 0.75
-  fc ~ normal(-2, 1);        // P(call conventional | not conventional) centred near 0.12
-  dconv ~ normal(3, 1);      // P(call conventional | conventional) centred near 0.73
+  fa ~ normal(mu_fa, prior_acc_sd);       // P(report opposition | none); default centre -1.4, near 0.2
+  dsens ~ normal(mu_dsens, prior_acc_sd); // P(report opposition | opposition); 2.5, near 0.75
+  fc ~ normal(mu_fc, prior_acc_sd);       // P(call conventional | not conventional); -2, near 0.12
+  dconv ~ normal(mu_dconv, prior_acc_sd); // P(call conventional | conventional); 3, near 0.73
   for (i in 1:N) {
     real lo = log_inv_logit(eta0[i]);
     real ln = log1m_inv_logit(eta0[i]);

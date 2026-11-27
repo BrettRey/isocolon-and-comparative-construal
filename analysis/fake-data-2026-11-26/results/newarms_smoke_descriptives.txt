@@ -1,0 +1,12 @@
+$wordnet_by_q4
+  coder     class  n wn_terms wn_heads
+1     A   context 79        2        4
+2     B   context 65        2        5
+3     A opposites  7        4        3
+4     B opposites 16        5        4
+5     A q4 unsure  4        1        0
+
+$wordnet_units
+  pairs flagged
+1   192      21
+

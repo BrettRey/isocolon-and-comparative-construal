@@ -19,17 +19,24 @@ suppressPackageStartupMessages({
 })
 
 CF_DIR <- "analysis/coded-sample-2026-11-26"
-CF_SETTINGS <- list(chains = 4, iter = 2000, adapt_delta = 0.95, seed = 20261201)
+CF_SETTINGS <- list(chains = 4, iter = 2000, adapt_delta = 0.95, seed = 20261201, refit = TRUE)
+# Convergence rule (DECISIONS 2026-11-26, fixed-choices entry, item 7): a fit with any R-hat above
+# 1.01 or any divergent transition is refit once with these settings; if it's still flagged, it's
+# reported with the flag (column `problem`), never dropped. Runs whose settings lack `refit = TRUE`
+# (the fake-data runs) don't refit.
+CF_REFIT <- list(chains = 4, iter = 4000, adapt_delta = 0.99)
 CF_PRIOR_B <- c(primary = 1, wide = 2.5)
+CF_PRIOR_ACC <- c(primary = 1, acc2 = 2)  # SD of the pooled model's four accuracy priors
+CF_PRIOR_MU <- c(fa = -1.4, dsens = 2.5, fc = -2, dconv = 3)  # their centres, the same for each coder
 CF_FRAMES <- c("none", "negation", "than", "instead_rather")
 
 # ---------------------------------------------------------------- the arm list
 
 cf_arm <- function(id, status, model, level = "unit", measure, rule = "A", construction = "markers",
-                   size = "none", prior = "primary", lobo = FALSE, note = "") {
+                   size = "none", prior = "primary", lobo = FALSE, outcome = "q4", note = "") {
   data.frame(id = id, status = status, model = model, level = level, measure = measure, rule = rule,
-             construction = construction, size = size, prior = prior, lobo = lobo, note = note,
-             stringsAsFactors = FALSE)
+             construction = construction, size = size, prior = prior, lobo = lobo, outcome = outcome,
+             note = note, stringsAsFactors = FALSE)
 }
 
 cf_arms <- function() {
@@ -58,6 +65,8 @@ cf_arms <- function() {
         note = "rarer class = either coder says opposites (2026-11-22 point b)")
     add(paste0("S_pooled_unit_", m, "_prior2.5"), "sensitivity", "pooled", measure = m, prior = "wide",
         note = "pooled model with regression priors normal(0, 2.5)")
+    add(paste0("S_pooled_unit_", m, "_acc2"), "sensitivity", "pooled", measure = m, prior = "acc2",
+        note = "pooled model with accuracy priors SD 2, same centres (stage 2, S3)")
     for (lv in c("clause", "phrase")) {
       for (r in c("A", "B", "C", "E", "Awide", "Ewide")) {
         add(paste0("S_", lv, "_", m, "_", r), "sensitivity", "coder", level = lv, measure = m, rule = r,
@@ -68,15 +77,28 @@ cf_arms <- function() {
     add(paste0("S_clause_", m, "_spansize"), "sensitivity", "coder", level = "clause", measure = m,
         size = "span", note = "clause span with log clause-span length as a covariate (2026-11-26 item 2)")
   }
+  # Exploratory (2026-11-26 linking-rule entry, item 3). WordNet arms replace the Q4 class with a
+  # WordNet direct-antonym flag (score_terms.py); the per-coder ones take every coded opposition
+  # whose terms both matched, Q4 answer or not.
+  for (m in c("composite", "lensyn")) {
+    add(paste0("X_wordnet_terms_", m), "exploratory", "coder", measure = m, outcome = "wn_terms",
+        note = "WordNet antonyms between any content lemmas of the two named terms (as logged)")
+    add(paste0("X_wordnet_heads_", m), "exploratory", "coder", measure = m, outcome = "wn_heads",
+        note = "WordNet antonyms between the two terms' head lemmas: term length adds no chances")
+    add(paste0("X_wordnet_units_", m), "exploratory", "units", measure = m, size = "unit", outcome = "wn_units",
+        note = "WordNet antonyms between the two units, no coder input, all 200 pairs; pair size as a covariate")
+    for (lv in c("clause", "phrase")) {
+      add(paste0("X_", lv, "_", m, "_notrim"), "exploratory", "coder", level = lv, measure = m, rule = "Anotrim",
+          note = "registered span without edge trimming; linking-only rule A")
+    }
+  }
   do.call(rbind, a)
 }
 
-CF_NOT_IMPLEMENTED <- data.frame(
-  id = c("X_wordnet_antonyms", "X_no_edge_trim"),
-  status = "exploratory",
-  note = c("coder-independent antonym classification (WordNet direct antonyms between content-word lemmas of the two terms): nltk isn't installed",
-           "spans without edge trimming: needs a no-trim variant of term_spans.spans_for"),
-  stringsAsFactors = FALSE)
+# Arms logged but not yet in cf_arms(); none at present (the WordNet and no-trimming arms were
+# added on 2026-11-26).
+CF_NOT_IMPLEMENTED <- data.frame(id = character(0), status = character(0), note = character(0),
+                                 stringsAsFactors = FALSE)
 
 # ---------------------------------------------------------------- data
 
@@ -120,9 +142,15 @@ cf_q5 <- function(use) factor(ifelse(use %in% c("rejected", "scale"), use, "othe
 cf_data_coder <- function(codes, pairs, spans, arm, coder) {
   cd <- codes[codes$coder == coder, ]
   cd$class <- cf_q4(cd)
-  cd <- cd[cd$class %in% c("opposites", "context"), ]
+  wn <- arm$outcome != "q4"
+  cd <- if (wn) cd[cd$opposition == "yes", ] else cd[cd$class %in% c("opposites", "context"), ]
   d <- merge(cd[, c("item_id", "class", "use")], pairs, by = "item_id")
-  d$conv <- as.integer(d$class == "opposites")
+  if (wn) {  # WordNet flag on the coder's named terms (same on every linking rule; read from C)
+    sc <- spans[spans$coder == coder & spans$rule == "C", ]
+    v <- if (arm$outcome %in% names(sc)) sc[[arm$outcome]] else rep(NA, nrow(sc))
+    d$conv <- suppressWarnings(as.integer(v[match(d$item_id, sc$item_id)]))
+    d <- d[!is.na(d$conv), ]
+  } else d$conv <- as.integer(d$class == "opposites")
   if (arm$level == "unit") {
     d$x <- d[[paste0("zunit_", arm$measure)]]
   } else {
@@ -135,6 +163,16 @@ cf_data_coder <- function(codes, pairs, spans, arm, coder) {
     d$zlog_span <- if (nrow(d) > 1) as.numeric(scale(log(d$span_words))) else 0
   }
   d$q5 <- cf_q5(d$use)
+  d
+}
+
+# The coder-free WordNet arm: every pair, flag from the two units (blank until JOIN_ALLOWED).
+cf_data_units <- function(pairs, arm) {
+  v <- if (arm$outcome %in% names(pairs)) pairs[[arm$outcome]] else rep(NA, nrow(pairs))
+  d <- pairs
+  d$conv <- suppressWarnings(as.integer(v))
+  d <- d[!is.na(d$conv), ]
+  d$x <- d[[paste0("zunit_", arm$measure)]]
   d
 }
 
@@ -167,6 +205,7 @@ cf_formula <- function(arm) {
 cf_templates <- new.env()
 
 cf_brms_template <- function(prior, settings) {
+  prior <- if (prior == "wide") "wide" else "primary"
   key <- paste0("b", prior)
   if (!is.null(cf_templates[[key]])) return(cf_templates[[key]])
   set.seed(1)
@@ -184,7 +223,7 @@ cf_brms_template <- function(prior, settings) {
 }
 
 cf_fit_brms <- function(d, arm, settings = CF_SETTINGS) {
-  tmpl <- cf_brms_template(arm$prior, settings)
+  tmpl <- cf_brms_template(arm$prior, settings)  # (per-coder arms use only primary and wide)
   d$genre <- droplevels(factor(d$genre))
   if ("frame" %in% names(d)) d$frame <- droplevels(d$frame)
   if ("q5" %in% names(d)) d$q5 <- droplevels(d$q5)
@@ -237,7 +276,9 @@ cf_pooled_model <- local({
   }
 })
 
-cf_pooled_data <- function(codes, pairs, arm) {
+# prior_mu: per-coder centres as a list of four vectors named as in CF_PRIOR_MU; NULL (the
+# registered run) gives every coder CF_PRIOR_MU. Only the fake-data checks pass it.
+cf_pooled_data <- function(codes, pairs, arm, prior_mu = NULL) {
   coders <- sort(unique(codes$coder))
   codes$class <- cf_q4(codes)
   R <- matrix(0L, nrow(pairs), length(coders))
@@ -250,11 +291,18 @@ cf_pooled_data <- function(codes, pairs, arm) {
   Fm <- model.matrix(~ frame, pairs)[, -1, drop = FALSE]
   g <- as.integer(droplevels(pairs$genre))
   list(N = nrow(pairs), C = length(coders), x = pairs[[paste0("zunit_", arm$measure)]], K = ncol(Fm), F = Fm,
-       G = max(g), g = g, R = R, prior_b_sd = CF_PRIOR_B[[arm$prior]], coders = coders)
+       G = max(g), g = g, R = R,
+       prior_b_sd = CF_PRIOR_B[[if (arm$prior == "wide") "wide" else "primary"]],
+       prior_acc_sd = CF_PRIOR_ACC[[if (arm$prior == "acc2") "acc2" else "primary"]],
+       mu_fa = if (is.null(prior_mu)) rep(CF_PRIOR_MU[["fa"]], length(coders)) else prior_mu$fa,
+       mu_dsens = if (is.null(prior_mu)) rep(CF_PRIOR_MU[["dsens"]], length(coders)) else prior_mu$dsens,
+       mu_fc = if (is.null(prior_mu)) rep(CF_PRIOR_MU[["fc"]], length(coders)) else prior_mu$fc,
+       mu_dconv = if (is.null(prior_mu)) rep(CF_PRIOR_MU[["dconv"]], length(coders)) else prior_mu$dconv,
+       coders = coders)
 }
 
-cf_fit_pooled <- function(codes, pairs, arm, settings = CF_SETTINGS) {
-  sd <- cf_pooled_data(codes, pairs, arm)
+cf_fit_pooled <- function(codes, pairs, arm, settings = CF_SETTINGS, prior_mu = NULL) {
+  sd <- cf_pooled_data(codes, pairs, arm, prior_mu)
   coders <- sd$coders
   sd$coders <- NULL
   fit <- tryCatch(suppressWarnings(sampling(cf_pooled_model(), data = sd, chains = settings$chains, iter = settings$iter,
@@ -293,16 +341,22 @@ cf_run <- function(codes, pairs, spans, arms = cf_arms(), models = "brms", setti
   for (k in seq_len(nrow(arms))) {
     arm <- arms[k, ]
     if (arm$model == "pooled") {
-      keep(cf_fit_pooled(codes, pairs, arm, settings), arm, "pooled", "pooled")
+      keep(cf_with_refit(function(s) cf_fit_pooled(codes, pairs, arm, s), settings), arm, "pooled", "pooled")
       next
     }
     sets <- if (arm$model %in% c("both", "either")) list(cf_data_joint(codes, pairs, arm))
+            else if (arm$model == "units") list(cf_data_units(pairs, arm))
             else lapply(coders, function(c) cf_data_coder(codes, pairs, spans, arm, c))
-    names(sets) <- if (arm$model %in% c("both", "either")) arm$model else coders
+    names(sets) <- if (arm$model %in% c("both", "either", "units")) arm$model else coders
     for (cn in names(sets)) {
       d <- sets[[cn]]
+      if (!nrow(d)) {  # e.g. WordNet flags not computed (no nltk, or the unit flag still sealed)
+        keep(cf_row(NA, n = 0, n_conv = 0, msg = paste("no rows for", arm$outcome)), arm, cn, models[1])
+        next
+      }
       for (mdl in models) {
-        fit_one <- function(dd) if (mdl == "brms") cf_fit_brms(dd, arm, settings) else cf_fit_glm(dd, arm)
+        fit_one <- function(dd) if (mdl == "brms") cf_with_refit(function(s) cf_fit_brms(dd, arm, s), settings)
+                                else cf_fit_glm(dd, arm)
         if (arm$lobo) {
           for (b in sort(unique(d$batch))) keep(fit_one(d[d$batch != b, ]), arm, cn, mdl, left_out = b)
         } else keep(fit_one(d), arm, cn, mdl)
@@ -313,6 +367,20 @@ cf_run <- function(codes, pairs, spans, arms = cf_arms(), models = "brms", setti
 }
 
 cf_cols <- function(out) unique(unlist(lapply(out, names)))
+
+cf_problem <- function(r) isTRUE(r$rhat > 1.01) || isTRUE(r$ndiv > 0)
+
+# Fit, refit once under CF_REFIT if flagged (when settings$refit is TRUE), and mark the result.
+cf_with_refit <- function(fit_fun, settings) {
+  r <- fit_fun(settings)
+  r$refit <- 0L
+  if (isTRUE(settings$refit) && cf_problem(r)) {
+    r <- fit_fun(modifyList(settings, CF_REFIT))
+    r$refit <- 1L
+  }
+  r$problem <- as.integer(cf_problem(r))
+  r
+}
 
 # ---------------------------------------------------------------- descriptives
 
@@ -347,5 +415,17 @@ cf_descriptives <- function(codes, pairs, spans) {
   cp$label_group <- ifelse(cp$orig_label == "adversative-antithesis", "antithesis", "other")
   res$q6_by_label <- as.data.frame(table(coder = cp$coder, label = cp$label_group, q6 = cp$classical_antithesis))
   res$rarer_class <- aggregate(conv ~ coder, data = transform(def, conv = class == "opposites"), FUN = sum)
+  # WordNet flags against each coder's Q4 class (no balance, label or stratum involved)
+  if (all(c("wn_terms", "wn_heads") %in% names(sc))) {
+    w <- sc[!is.na(sc$class) & sc$class != "no opposition", ]
+    w$wn_terms <- suppressWarnings(as.integer(w$wn_terms))
+    w$wn_heads <- suppressWarnings(as.integer(w$wn_heads))
+    w <- w[!is.na(w$wn_terms), ]
+    res$wordnet_by_q4 <- if (nrow(w)) aggregate(cbind(n = 1, wn_terms, wn_heads) ~ coder + class, data = w, FUN = sum) else NULL
+  }
+  if ("wn_units" %in% names(pairs)) {
+    u <- suppressWarnings(as.integer(pairs$wn_units))
+    res$wordnet_units <- data.frame(pairs = sum(!is.na(u)), flagged = sum(u, na.rm = TRUE))
+  }
   res
 }

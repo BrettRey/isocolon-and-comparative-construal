@@ -25,6 +25,13 @@
 # Run from the project root:
 #   Rscript analysis/fake-data-2026-11-26/sim_stage2.R smoke      # full grid once, brms + pooled
 #   Rscript analysis/fake-data-2026-11-26/sim_stage2.R run [scale] # the draws (scale multiplies draw counts)
+#   Rscript analysis/fake-data-2026-11-26/sim_stage2.R newarms     # arms added after stage 2 (below)
+#   Rscript analysis/fake-data-2026-11-26/sim_stage2.R acc2        # pooled SD 2 arm on stage 2's draws
+#   Rscript analysis/fake-data-2026-11-26/sim_stage2.R oracle      # S3 with priors at the true rates
+#
+# The stage 2 draws ran on the 34-arm list of 26 November; arms added to cf_arms() since then
+# (exploratory arms and the pooled accuracy-prior arm) are left out of ARMS below so a rerun
+# reproduces those results. "newarms" exercises them on its own.
 
 suppressPackageStartupMessages(library(parallel))
 source("analysis/coded-sample-2026-11-26/coded_fit.R")
@@ -118,10 +125,13 @@ simulate <- function(sc, beta) {
     codes[[cn]] <- cd
     spans[[cn]] <- sp
   }
-  list(codes = do.call(rbind, codes), spans = do.call(rbind, spans), n_true = sum(truth), n_true_opp = sum(O))
+  list(codes = do.call(rbind, codes), spans = do.call(rbind, spans), n_true = sum(truth), n_true_opp = sum(O),
+       truth = truth)
 }
 
 ARMS <- cf_arms()
+NEW_ARMS <- ARMS[ARMS$status == "exploratory" | ARMS$prior == "acc2", ]
+ARMS <- ARMS[!ARMS$id %in% NEW_ARMS$id, ]  # the stage 2 list
 GLM_ARMS <- ARMS[ARMS$model != "pooled" & ARMS$prior == "primary", ]
 BRMS_ARMS <- ARMS[ARMS$id %in% c("P_unit_composite", "P_unit_lensyn", "S_clause_lensyn_A", "S_unit_lensyn_size"), ]
 POOLED_ARMS <- ARMS[ARMS$id %in% c("P_pooled_unit_composite", "P_pooled_unit_lensyn"), ]
@@ -163,6 +173,114 @@ if (MODE == "smoke") {
   sink(file.path(here, "results/stage2_smoke_descriptives.txt")); print(desc); print(CF_NOT_IMPLEMENTED); sink()
   print(fits[is.na(fits$est), c("arm", "coder", "model", "msg")])
   print(head(fits[, c("arm", "coder", "model", "left_out", "n", "n_conv", "est", "lo", "hi", "rhat", "ndiv")], 30))
+  quit(save = "no")
+}
+
+# ---- arms added after stage 2: WordNet, no trimming, pooled accuracy priors SD 2, refit rule.
+# The WordNet flags on the simulated terms are real WordNet results on words from the real
+# pairs, so beside the balance scores they'd be a partial look at the outcome. They're replaced
+# here by simulated flags, drawn from the simulated truth at assumed rates (WN_RATES), and the
+# real flags are never fitted. Plumbing only: these rates are invented, so nothing here
+# estimates the WordNet arms' power.
+WN_RATES <- list(terms = c(hit = 0.6, false = 0.05), heads = c(hit = 0.5, false = 0.03), units = c(hit = 0.6, false = 0.05))
+sim_wordnet <- function(sim, pairs) {
+  tr <- setNames(sim$truth, P$item_id)
+  for (k in c("terms", "heads")) {
+    key <- paste(sim$spans$coder, sim$spans$item_id)
+    ukey <- unique(key)
+    p <- ifelse(tr[sub(".* ", "", ukey)], WN_RATES[[k]][["hit"]], WN_RATES[[k]][["false"]])
+    f <- setNames(rbinom(length(ukey), 1, p), ukey)
+    sim$spans[[paste0("wn_", k)]] <- ifelse(sim$spans$status == "scored", f[key], NA)
+  }
+  pairs$wn_units <- rbinom(nrow(pairs), 1, ifelse(tr[pairs$item_id], WN_RATES$units[["hit"]], WN_RATES$units[["false"]]))
+  list(sim = sim, pairs = pairs)
+}
+if (MODE == "newarms") {
+  set.seed(20261127)
+  sim <- simulate(SCEN$S1, 0.75)
+  w <- sim_wordnet(sim, pairs)
+  fits <- rbind_fill(list(cf_run(w$sim$codes, w$pairs, w$sim$spans, NEW_ARMS, models = c("brms", "glm"), settings = SIM_SETTINGS)))
+  # the blank-flag path (no nltk, or the unit flag still sealed): every WordNet arm returns no rows
+  blank <- sim$spans; blank$wn_terms <- NA; blank$wn_heads <- NA
+  pb <- pairs; pb$wn_units <- NA
+  nb <- cf_run(sim$codes, pb, blank, NEW_ARMS[NEW_ARMS$outcome != "q4", ], models = "glm", settings = SIM_SETTINGS)
+  # the refit rule: chains far too short, so the first fit is flagged and refit under CF_REFIT
+  rf <- cf_run(sim$codes, pairs, sim$spans, cf_arms()[cf_arms()$id == "P_unit_composite", ], models = "brms",
+               settings = list(chains = 2, iter = 40, adapt_delta = 0.8, seed = 1, refit = TRUE))
+  smoke <- rbind_fill(list(cbind(check = "fit", fits), cbind(check = "blank flags", nb), cbind(check = "refit", rf)))
+  write.table(smoke, file.path(here, "results/newarms_smoke_fits.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
+  print(smoke[, intersect(c("check", "arm", "coder", "model", "n", "n_conv", "est", "lo", "hi", "rhat", "ndiv", "refit", "problem", "msg"), names(smoke))])
+  sink(file.path(here, "results/newarms_smoke_descriptives.txt"))
+  d <- cf_descriptives(w$sim$codes, w$pairs, w$sim$spans); print(d[c("wordnet_by_q4", "wordnet_units")]); sink()
+  # glm draws on the per-coder new arms (and the unit arm) under S1 at beta 0 and 1.5 and under S4
+  GLM_NEW <- NEW_ARMS[NEW_ARMS$model != "pooled", ]
+  one_new <- function(sname, beta, draw) {
+    seed <- 20261127L + 100000L * match(sname, names(SCEN)) + 10000L * as.integer(round(beta * 4)) + as.integer(draw)
+    set.seed(seed)
+    w <- sim_wordnet(simulate(SCEN[[sname]], beta), pairs)
+    r <- cf_run(w$sim$codes, w$pairs, w$sim$spans, GLM_NEW, models = "glm", settings = SIM_SETTINGS)
+    r$scenario <- sname; r$beta <- beta; r$draw <- draw
+    r
+  }
+  grid <- list(c("S1", 0), c("S1", 1.5), c("S4", 0))
+  res <- rbind_fill(lapply(grid, function(g) rbind_fill(mclapply(1:500, function(d) one_new(g[1], as.numeric(g[2]), d), mc.cores = CORES))))
+  res$ok <- !is.na(res$est)
+  summ <- do.call(rbind, lapply(split(res, list(res$scenario, res$beta, res$arm, res$coder), drop = TRUE), function(x) {
+    o <- x[x$ok, ]
+    data.frame(scenario = x$scenario[1], beta = x$beta[1], arm = x$arm[1], coder = x$coder[1], draws = nrow(x),
+               fits = nrow(o), mean_est = mean(o$est), mcse_mean = sd(o$est) / sqrt(nrow(o)),
+               detect = mean(o$lo > 0), wrong_dir = mean(o$hi < 0), n_conv = mean(o$n_conv), n = mean(o$n))
+  }))
+  write.table(summ, file.path(here, "results/newarms_glm_summary.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
+  print(summ, digits = 3)
+  quit(save = "no")
+}
+
+# ---- the pooled accuracy-prior arm on stage 2's own draws (same seeds as one_draw, so the
+# simulated data match draw for draw and the SD 1 fits can be read from the stage 2 files)
+if (MODE == "acc2") {
+  ACC2 <- NEW_ARMS[NEW_ARMS$prior == "acc2", ]
+  grid <- list(c("S1", 0), c("S1", 1.5), c("S3", 1.5))
+  res <- rbind_fill(lapply(grid, function(g) rbind_fill(mclapply(1:100, function(d) {
+    sname <- g[1]; beta <- as.numeric(g[2])
+    seed <- 20261126L + 100000L * match(sname, names(SCEN)) + 10000L * as.integer(round(beta * 4)) + as.integer(d)
+    set.seed(seed)
+    sim <- simulate(SCEN[[sname]], beta)
+    st <- SIM_SETTINGS; st$seed <- seed
+    r <- cf_run(sim$codes, pairs, sim$spans, ACC2, settings = st)
+    r$scenario <- sname; r$beta <- beta; r$draw <- d; r$n_true <- sim$n_true  # checked against stage 2
+    r
+  }, mc.cores = CORES, mc.preschedule = FALSE))))
+  write.table(res, file.path(here, "results/newarms_acc2_draws.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
+  quit(save = "no")
+}
+
+# ---- the pooled model under S3 with its accuracy priors centred on S3's true rates (SD 1), on
+# stage 2's own S3 draws: is S3's failure the prior centres, or the information in the codes?
+# Draws 1-3 are also refit at the registered centres, to check that the model's new data
+# inputs leave those fits as they were in stage 2.
+if (MODE == "oracle") {
+  centre <- function(p) c(fa = qlogis(1 - p$specO), dsens = qlogis(p$sensO) - qlogis(1 - p$specO),
+                          fc = qlogis(1 - p$specL), dconv = qlogis(p$sensL) - qlogis(1 - p$specL))
+  mu <- sapply(OFF[c("A", "B")], centre)  # rows: parameters; columns: coders A, B
+  mu <- lapply(setNames(rownames(mu), rownames(mu)), function(k) unname(mu[k, ]))
+  print(mu)
+  res <- rbind_fill(mclapply(1:100, function(d) {
+    seed <- 20261126L + 100000L * match("S3", names(SCEN)) + 10000L * 6L + as.integer(d)  # beta 1.5
+    set.seed(seed)
+    sim <- simulate(SCEN$S3, 1.5)
+    st <- SIM_SETTINGS; st$seed <- seed
+    rows <- lapply(seq_len(nrow(POOLED_ARMS)), function(k) {
+      arm <- POOLED_ARMS[k, ]
+      r <- list(cbind(arm = arm$id, centres = "true S3 rates", cf_fit_pooled(sim$codes, P, arm, st, prior_mu = mu)))
+      if (d <= 3) r <- c(r, list(cbind(arm = arm$id, centres = "registered", cf_fit_pooled(sim$codes, P, arm, st))))
+      rbind_fill(r)
+    })
+    r <- rbind_fill(rows)
+    r$scenario <- "S3"; r$beta <- 1.5; r$draw <- d; r$n_true <- sim$n_true
+    r
+  }, mc.cores = CORES, mc.preschedule = FALSE))
+  write.table(res, file.path(here, "results/newarms_oracle_draws.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
   quit(save = "no")
 }
 

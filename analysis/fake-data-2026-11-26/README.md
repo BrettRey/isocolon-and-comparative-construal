@@ -1,5 +1,5 @@
 # Fake data through the coded-sample arms (stage 1: per-coder logistic fits; stage 2: the analysis module)
-<!-- SUMMARY: simulated codes on the real 200 round-2 pairs through every coded-sample arm; stage 1: whole-unit arms unbiased by construction, Rency-style naming shifts clause and phrase arms; stage 2 (real scorer and module, brms and pooled error model, 7,000 draws): whole-unit primaries unbiased under independent errors, power 23-60% at the planted effects, pooled model removes attenuation but not low power and depends on its accuracy priors, form-biased reports defeat every arm · status: stages 1 and 2 done · updated: 2026-11-26 -->
+<!-- SUMMARY: simulated codes on the real 200 round-2 pairs through every coded-sample arm; stage 1: whole-unit arms unbiased by construction, Rency-style naming shifts clause and phrase arms; stage 2 (real scorer and module, brms and pooled error model, 7,000 draws): whole-unit primaries unbiased under independent errors, power 23-60% at the planted effects, pooled model removes attenuation but not low power and loses most of its power when error rates differ from stage 1's (partly its prior centres, not their width), form-biased reports defeat every arm; arms added after stage 2 (WordNet, no trimming, pooled accuracy priors SD 2, refit rule) run, with WordNet flags simulated · status: stages 1 and 2 done · updated: 2026-11-26 -->
 
 Step 5 of the plan logged in `DECISIONS.md` on 2026-11-26. Built and run by Claude Code (claude-opus-5-5) at Brett's instruction ("go"). **No round-2 codes are read**: the terms and the codes are simulated. The real 200 pairs, their texts, their construction markers and their scores are used. Nothing here joins the real codes with labels or scores.
 
@@ -164,15 +164,16 @@ The glm grid, with 1,000 draws, gives the same picture.
 - **With no effect.** Coder A's whole-unit means are −0.031 (0.021), with 3.7% (1.1) wrong direction, and B's are +0.027 to +0.028 (0.017), with 4.3% (1.2) right direction.
 - **At β = 1.5.** Detection falls to 42–43% for A, 28.5–29% for B and 29–29.5% for the pooled model. The pooled mean is 0.89–0.90 and its intervals cover β in 95–96% of draws.
 
-**4. The pooled model depends on its priors for coder accuracy (S3).**
+**4. With error rates unlike stage 1's, the pooled model loses most of its power (S3).**
 - **Detection.** With true error rates far from the prior centres, it detects β = 1.5 in 4.0% (1.4) of draws, against 26.5–28.5% for A and 36% for B. Its mean is 0.71 and its coverage 99.5–100%.
+- **The priors' share.** On the first 100 of these draws, centring the accuracy priors on the true S3 rates raises detection from 2–3% to 14–15% and the mean from 0.69–0.70 to 0.85. Widening them to SD 2 at the registered centres leaves detection at 2–5% (below, "Arms added after stage 2"). So the centres account for part of the loss. The rest isn't explained by the information in these codes alone: the per-coder primaries detect the same effect in 26.5–36% of draws from them.
 - **Mixing.** 62% of its fits have R-hat above 1.01 and 8.3% above 1.05.
-- **Consequence.** A null pooled estimate is uninformative unless the posterior coder accuracies are plausible; they're reported with each pooled fit.
+- **Consequence.** A null pooled estimate is uninformative unless the posterior coder accuracies are plausible; they're reported with each pooled fit. Agreement between the SD 2 arm and the main fit isn't evidence that the centres are right.
 
 **5. No arm and no model removes form-biased reports (S4, β = 0).**
 - **The effect.** If coders are likelier to call a pair "opposites on their own" when it's more balanced, every arm finds an effect that isn't there.
 - **The numbers.** Whole-unit means are 0.32 for A and 0.45–0.46 for B, with right-direction detections of 15–16% (2.1) and 36–37% (2.8). The pooled mean is 0.66, with detections of 16–20%.
-- **What can rule it out.** The coders saw the text, so only a check of their Q4 answers against an independent antonym classification (the WordNet arm, not yet implemented) or against reading the terms outside their sentences could rule this out.
+- **What can rule it out.** The coders saw the text, so only a check of their Q4 answers against an independent antonym classification or against reading the terms outside their sentences could rule this out. Of the WordNet arms (below), only the unit-level one is free of the coders' answers.
 
 **6. Antonyms in shorter units shift the plain whole-unit arm a little, and the size-controlled arm brings it back (S5, β = 0).** The size control is the generating covariate here, so this is its easiest case.
 - **Coder B.** The whole-unit means are 0.040–0.042 (0.019) in brms, about two Monte Carlo SEs from zero, with 5.7% (1.3) right-direction detections. With the size control it's 0.013, with 3.7% (1.1). The glm grid gives 0.037–0.041 against 0.007–0.009, with 3.9% against 2.9% (0.6).
@@ -212,10 +213,50 @@ The pooled model's chains are short here (2 × 1,000), and most of its R-hat pro
 - **Construction confounding.** The construction marker and Q5 aren't tied to the class of opposition here (the 2026-10-23 simulation tied it, γ = −0.7). The no-construction and Q5 arms run, but they aren't tested against the confound they exist for.
 - **Unmatched and one-term items.** Every simulated term was found in its unit. The real codes have some of each, which the descriptives count.
 - **Selection on opposition.** Opposition is drawn independently of balance, so conditioning on a detected opposition isn't simulated.
-- **The two exploratory arms not yet implemented:** the WordNet antonym classification and spans without edge trimming.
+- **The WordNet arms' power and bias.** Their flags are simulated at invented rates (below), so neither is estimated.
+
+## Arms added after stage 2
+
+Added the same evening (`sim_stage2.R newarms`, `acc2` and `oracle`): the WordNet arms, the no-trimming arms, the pooled model with accuracy priors of SD 2, and the refit rule (`../coded-sample-2026-11-26/README.md`). The stage 2 results above are for its own arm list, and the multiverse table (result 7) is for the 34 per-coder arms it names. `sim_stage2.R` leaves the new arms out of `ARMS`. Rerunning S1 at β = 0, draws 1–5, through `one_draw` (`check_repro.R`: the glm grid on all five, brms and the pooled model on draw 1) matched all 450 stored fits to within 10⁻¹⁴. A `smoke` rerun would differ by design: its descriptives now include WordNet tables, and the module adds `refit` and `problem` columns.
+
+**Scoring.** Rescoring the 4,005 candidate codes with the new scorer left every existing column of `pairs.tsv` and `spans.tsv` unchanged. On the 3,429 it scores without trimming (the other 576 are linking-only or unmatched), trimming the untrimmed spans gave the registered spans.
+
+**WordNet flags are simulated here.** The WordNet flag on a simulated term is a real WordNet result on words from the real pairs. Beside the balance scores, it would be a partial look at the outcome. So these runs replace the flags with draws from the simulated truth, at rates chosen for the check (`WN_RATES`): a conventional pair is flagged with probability 0.6 and any other pair with 0.05 (0.5 and 0.03 for heads; 0.6 and 0.05 for units). The real flags on simulated terms were counted, never fitted. Nothing here estimates the WordNet arms' power, or their bias under real term naming.
+
+- **Every new arm fits** (one draw, S1, β = 0.75, brms and glm). With the flags blank (no nltk, or the unit flag still sealed), every WordNet arm returns "no rows" instead of failing.
+- **No effect (S1, β = 0; glm, 500 draws).** WordNet arm means are −0.06 to 0.02, with wrong-direction rates of 1.0–2.8%. Coder A's head arm is the lowest, at −0.053 to −0.056 (0.020).
+- **Form-biased answers (S4, β = 0).** WordNet arm means are −0.03 to 0.02, with right-direction detections of 1.4–3.6%, against 0.16–0.39 and 8–25% for the no-trimming arms, which use Q4. The simulated flags don't depend on Q4, so this confirms only that the code doesn't read Q4 for these arms. Whether real flags escape form bias depends on how the coders name terms, which isn't simulated.
+- **At β = 1.5, under the chosen rates.** Means are 0.68–0.74 for the term arms, 0.79–0.82 for the head arms and 0.48 for the unit arm, with detections of 39–49% and 43%.
+
+**No trimming (glm, 500 draws).** The untrimmed spans behave like the trimmed ones, compared with stage 2's rule A arms (different draws).
+- At β = 1.5, A's clause arm has means of 0.81–0.84 (detection 45–47%) against 0.79–0.80 (44%), and B's 0.47–0.48 (33%) against 0.44 (28–29%).
+- Under S4 the false effects match: 0.16–0.39 against 0.14–0.37.
+- With no effect, B's phrase arm has means of −0.06 to −0.07 (0.018) and wrong-direction detections of 7.4–7.6%, against −0.04 to −0.06 and 5.6–5.7% trimmed.
+
+**Refit rule.** With chains far too short (2 × 40), the brms whole-unit fit was flagged for both coders, refit at 4 × 4,000 and adapt_delta 0.99, and came back unflagged. So was a pooled fit at 2 × 60: R-hat 1.50 before the refit, 1.006 after (`check_repro.R`).
+
+**Pooled accuracy priors at SD 2 (`acc2`; 2 chains of 1,000, as in stage 2).** These ran on stage 2's own first 100 draws (same seeds; the simulated truth matched in every draw), so each fit pairs with an SD 1 fit.
+
+| Scenario | β | Prior SD | Mean | Detection | Fits with problems |
+| --- | --- | --- | --- | --- | --- |
+| S1 | 0 | 1 | 0.005–0.011 | 0–1% | 25–34% |
+| S1 | 0 | 2 | 0.006–0.013 | 0–1% | 46% |
+| S1 | 1.5 | 1 | 1.12–1.14 | 58–59% | 18% |
+| S1 | 1.5 | 2 | 1.10 | 60–61% | 33–34% |
+| S3 | 1.5 | 1 | 0.69–0.70 | 2–3% | 58–60% |
+| S3 | 1.5 | 2 | 0.70–0.71 | 2–5% | 66–80% |
+
+Ranges are over the composite and length+syntax measures. Problems are R-hat above 1.01 or any divergence, at 2 chains of 1,000. Widening the accuracy priors changes neither the estimate nor detection, and the posterior accuracies move by 0.04 or less, so the arm can't show dependence on the prior centres. It mixes worse.
+
+**Prior centres at the true rates (`oracle`, S3, β = 1.5, the same 100 draws).** The pooled model's prior centres are now data inputs (`mu_fa` … `mu_dconv`), with the registered values as defaults. Refitting three draws at the registered centres reproduced stage 2's fits exactly.
+- Centred on S3's true rates, at SD 1, it detects β = 1.5 in 14–15% of draws (2–3% at the registered centres), with mean 0.85 (0.69–0.70) and mean interval width 3.0 (3.5).
+- Its posterior accuracies come close to the true rates. Coder A's sensitivity to an opposition, for example, falls from 0.80 to 0.64 (true 0.62).
+- That's still below the per-coder primaries in the same scenario (26.5–36%).
 
 ## Files
 
 - `sim_candidates.py`: candidate terms as codes. Run it, then `score_terms.py` (commands in its docstring). Output goes to the ignored `cache/`.
-- `sim_stage2.R smoke | time | run`: the smoke test, the timing check, and the draws. Draws go to `results/stage2_draws_<scenario>_b<beta>.tsv` (ignored), with progress in `results/stage2_run.log`.
+- `sim_stage2.R smoke | time | run | newarms | acc2 | oracle`: the smoke test, the timing check, the draws, and the checks of the arms added after stage 2 (`results/newarms_*`).
+- `summarise_newarms.R`: the SD 2 and true-centre tables (`results/newarms_acc2_summary.tsv`, `results/newarms_oracle_summary.tsv`). Their SD 1 side comes from the ignored stage 2 draws (`results/stage2_draws_S1_b0.tsv`, `_S1_b1.5`, `_S3_b1.5`), so rerunning it needs `sim_stage2.R run` first.
+- `check_repro.R`: the reproduction check and the pooled refit check (above). It also reads the ignored `results/stage2_draws_S1_b0.tsv`. Draws go to `results/stage2_draws_<scenario>_b<beta>.tsv` (ignored), with progress in `results/stage2_run.log`.
 - `summarise_stage2.R`: `results/stage2_summary.tsv`, `results/stage2_multiverse_null.tsv`, `results/stage2_exercised.tsv` and `results/stage2_tables.md`.
