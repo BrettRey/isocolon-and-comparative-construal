@@ -49,7 +49,8 @@ records the nltk and WordNet versions and the data file's SHA-256.
 
 GUARD. Point (g) of the 2026-11-22 entry: codes aren't joined with labels or scores until
 the abstract has been submitted. The script refuses real codes (any file under
-rater_app/responses/, or any coder id CT or RL) unless JOIN_ALLOWED exists beside it.
+rater_app/responses/, any coder id CT or RL, or any model coder id starting LLM-, per the
+2026-11-27 protocol) unless JOIN_ALLOWED exists beside it.
 Only Brett creates that file, after submission.
 
 Run from the project root:
@@ -128,7 +129,8 @@ def wn_flag(a, b) -> dict:
 
 def guard(path: Path, rows: list[dict] | None = None) -> None:
     """Called once on the path before the file is read, and again on its coder ids."""
-    real = REAL_ROOT in path.resolve().parents or any(r.get("coder") in REAL_CODERS for r in rows or [])
+    real = REAL_ROOT in path.resolve().parents or any(
+        r.get("coder") in REAL_CODERS or str(r.get("coder") or "").startswith("LLM-") for r in rows or [])
     if real and not GUARD.exists():
         sys.exit(f"refused: {path} holds real round-2 codes, and {GUARD.name} doesn't exist. "
                  "Codes aren't joined with scores before the abstract is submitted "
