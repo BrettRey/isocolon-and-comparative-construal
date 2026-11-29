@@ -293,3 +293,162 @@ Its limit: the 200 can't pin that balance term, so pairs coded only by models wo
 
   Its codes on pairs outside the 200 can't be set against balance before `JOIN_ALLOWED`. The fake data say model-only pairs add little about the balance effect unless the form-sensitivity test pins the models' balance term. So the larger run's worth for the main question rests on that test, though it costs little to run.
 - **The form-sensitivity test** (`analysis/llm-coding-2026-11-27/FORM-TEST.md`; Brett: "2 approve"). The next step is the simulation that sets its size.
+
+2026-11-27 -- Extension pool built, and Jev run on its first two tiers (record; Brett: "run Jev ... on a much larger set of data").
+- **The pool.** `analysis/llm-coding-2026-11-27/build_extension.py` built 16,370 passages the same way as the 200, ordered as `PROTOCOL.md` section 10 sets it:
+  - 158 remaining antithesis pairs (4 couldn't be located);
+  - 826 contrast and concession pairs;
+  - 15,386 others.
+
+  Excluded are Reddit, the 40 calibration pairs and the 200; exactly 200 were matched against the round-2 page's own items, without opening the key. No score column was read. 256 passages contain a word from the prompt-ban list in their own text, which is passage content, not a leak.
+- **The run.** Jev ran with the frozen question set on tiers 1 and 2: 984 passages, with no failures, in about a minute, using 1,225,982 input tokens (about 1,240 per passage). Every call returned `jev-1.14.0`. Output is in `rater_app/responses/llm-extension/` (ignored). These codes aren't set against labels or balance before `JOIN_ALLOWED`.
+- **Not run.** Tier 3 would take about 19 million input tokens. TypeSafe's rate isn't recorded, so it waits for Brett.
+
+2026-11-27 -- The note to Cathal and Rency is a heads-up, not a request for permission (Brett, on a draft line offering to keep their terms out: "this is dumb"). The terms are words from public texts, and the project is open. So the coders' terms go to the model companies without an opt-out. That replaces "subject to Cathal's and Rency's OK" in the TypeSafe entry above. The full run on the 200 can start once the note is sent. Draft: `correspondence/2026-11-27-llm-panel-to-coauthors.md` (ignored).
+
+2026-11-27 -- Full run on the 200 started, after Brett sent the note to Cathal and Rency ("sent").
+- **Jev.** Coded all 200 with the frozen question set, with no failures, using 248,329 input tokens (`rater_app/responses/llm-round2/jev-full/`).
+- **Muse and Claude.** Running on the 30 step-1 batches (3 runs).
+- **Astra.** Brett runs it through `astra_batches.py session`, a loop in his own terminal that puts each prompt on the clipboard and checks and saves each reply.
+- **Step 2.** The terms-alone judgment, with the coders' terms and the models' terms, follows step 1.
+- **Tier 3 of the extension.** Brett asked why TypeSafe was being treated differently. The published rate is $0.042 per million input tokens, so the 15,386 passages cost about $0.80, and tier 3 is running. That replaces "it waits for Brett" in the extension entry above.
+
+2026-11-27 -- Form-test sizing, first attempt: no size yet (record). A background agent fitted a joint model (`analysis/fake-data-2026-11-27-panel/formtest.stan`, `sim_formtest.R`; 4 draws per cell, so read directions, not rates). Where the models react to form and there's no true effect:
+- the bias in the balance estimate is 0.08 with the 200 alone;
+- it's 0.3–0.5 once 200 or more pairs are coded only by models;
+- with 2,000 extension pairs, the interval excludes zero in 2 of 4 draws.
+
+The rewrites pin the models' balance term only weakly. The cause is the fit, not the design. Its balance term covers only context pairs read as opposites, while form can raise "opposites" readings in every state. And it ignores that a rewrite and its original share a reading. Before any sizing:
+1. give the reading of "opposites" a balance term for every state;
+2. let an original and its rewrite share a pair-level reading effect;
+3. re-simulate with a form mechanism the fit doesn't share.
+
+Until then, no balance estimate uses the model-only codes, including Jev's 16,370 extension passages. Without a form effect the extension works: posterior SD 0.18 with 2,000 extension pairs, against about 0.5 with the 200 alone.
+
+2026-11-27 -- Form-test sizing, second attempt: design gaps filled, and the cheap benchmark run first (record; Brett: "proceed"). Files are `analysis/fake-data-2026-11-27-panel/formtest2.stan`, `sim_formtest2.R` and `summarise_formtest2.R`, with the README section "second version". The first attempt's files are kept unchanged.
+- **Two gaps in `FORM-TEST.md`, now filled.** Neither had reached the file:
+  - both versions of a pair are scored from the same automatic parser;
+  - a third of the pairs get control rewrites, which leave balance unchanged.
+
+  It also records that the pool's 158 antithesis pairs cap the test at about 150 pairs. Widening it to the 826 contrast and concession pairs would be Brett's decision.
+- **The corrected joint model.** It has:
+  - form terms on the "opposites" and opposition readings in every state;
+  - version terms for the effect of rewriting itself;
+  - a coupling between each original's reading and its rewrite's.
+
+  It passed exact checks before any fit. With every new term off, its log density equals `panel.stan`'s.
+- **The benchmark, with no Stan.**
+  - With each model's modal code over 3 runs, as the 200 use, 150 rewrites can't measure the form term. Detection is 6–32%, depending on how consistent the runs are.
+  - Keeping every run's answer, with 10 runs per version, detects it in 99–100% of draws.
+  - Run consistency was calibrated to Muse's and Claude's three runs on the 200. That compares codes with codes, which `PROTOCOL.md` section 7 allows before the join.
+- **Decision for Brett.** Should the form test record every run, with about 10 runs per version for Muse and Claude (about 3,000 codings per model)? If so, the joint model must take run-level answers for the test pairs.
+
+2026-11-27 -- The fake-data pass rules for model-only codes are proposed, not approved (record). A side agent noted that the first draft, at most 2 false alarms in 20 draws, can't separate a 5% false-alarm rate from 15%: a setup at 15% passes 40% of the time.
+- **The proposed rules.** The draft now asks for:
+  - 100 draws in each world with a form effect at β = 0, with at most 8 false alarms. A setup at 5% passes with probability 0.94; at 10%, 0.32; at 15%, 0.03.
+  - bias within ±0.1;
+  - coverage of at least 88 in 100 at β = 0.75;
+  - a posterior SD at least 25% smaller than with the 200 alone.
+- **What they gate.** The 10- and 20-draw grids only screen designs. No pass lets model-only codes into an estimate: a pass goes to Brett, and the extension also needs `PROTOCOL.md` section 10's conditions.
+
+2026-11-27 -- Astra review of the form-test sizing, requested by Brett ("have astra advise you/check your work").
+- **The route.** gpt-6.2-astra at xhigh effort, through Codex with a read-only sandbox, user config ignored, environment stripped. It worked on a scratch copy holding only the code, the README, `FORM-TEST.md` and the benchmark tables, with no codes.
+- **What it's for.** This is a code and design review, not coding, so the blind-route limits in `PROTOCOL.md` section 3 don't apply. Its report will be saved verbatim beside the package.
+
+2026-11-27 -- No pass rule for model-only codes (Brett: "gelman would hate the idea of a pass rule"). This replaces the entry above that proposed one.
+- **The model-only codes go into the model as data.** The form terms are in the model and the rewrites inform them. If the rewrites pin those terms poorly, β's interval widens. β is reported with and without the model-only codes, beside the form terms' posteriors.
+- **The fake data measure two things, in every world, including the ones the fit doesn't assume:**
+  - calibration: the error in posterior-SD units, and 50% and 95% coverage, each with its Monte Carlo error;
+  - precision, by design and cost.
+- **What a miscalibrated fit leads to.** If a fit is miscalibrated in a plausible world, the model is expanded or the design changed, as the first version's bias led to the second.
+- **Draws** are chosen for how precisely calibration needs to be known. At 100, the SE of a 95% coverage rate is about 2 points.
+
+`summarise_formtest2.R` now reports those measures. The README section is rewritten to match.
+
+2026-11-27 -- The form test records every run, 10 per version for Muse and Claude (Brett: "yes, record every run, 10 per version"). Jev answers with its three wordings, since it returns probabilities and has no runs to repeat. Astra answers a subset by hand. At 150 pairs that's 3,000 codings per model, about $15 for Claude at the step-1 rate on the 200 ($2.90 for 600 codings); Muse runs on Brett's plan. `FORM-TEST.md` item 4 is updated. The joint model will take run counts rather than modal codes (next entry).
+
+2026-11-27 -- Astra's review of the form-test sizing: triage (review saved verbatim at `analysis/fake-data-2026-11-27-panel/reviews/astra-formtest2-20261127/`). Its checks that passed: the nine-cell coupling, both marginals, the original's reports entering once, the simulation's carry-over between versions, and all 18 table percentages.
+- **Applied:**
+  - **Sharpness inflated the power figures (finding 1).** Sharpness multiplied the form effect along with everything else. The benchmark now also holds the effect fixed on the run scale. On that scale, 150 rewrites with 10 runs detect a per-run effect of 0.8 in 64–80% of draws, against 3–7% for modal codes; 300 rewrites reach 86–98%. Brett's decision rested on the inflated figures, but keeping runs still dominates modal codes on either scale. How many rewrites are needed now depends on which scale is right. This is reported, not settled.
+  - **`kapo` didn't mean what the README said (finding 3).** It now does: the reading uses two sequential logits, with Astra's diff. The checks still pass, and with every new term off the log density matches `panel.stan` to 2e-13.
+  - **W3's slope was wrong (finding 7).** The hinge is now scaled on the real 200 scores.
+  - **Two sampling slips (finding 10).** Balance and genre now come from the same row, and the adjudicator's sample is drawn safely.
+  - **Failed benchmark fits (finding 6)** now count as not detected, and the README calls the benchmarks operating characteristics of named analyses, not a ceiling.
+- **To apply in the next model (the review's section 3, and findings 4 and 8):**
+  - binomial run counts per (pair, model, version) for question 1, and for question 4 among yes runs;
+  - a pair effect shared across models, and a pair-by-model effect shared across versions, in place of the discrete machine reading;
+  - separate coefficients for original balance and for the change a rewrite makes;
+  - ties and explicit "unsure" kept apart;
+  - the same simulated population across designs when comparing them;
+  - every scheduled draw kept in the denominator;
+  - ratios computed before rounding.
+
+  The test's estimate isn't used as a prior on the joint model's `kap`, which would count the originals twice.
+- **For Brett (findings 2 and 5):**
+  - The extension relies on a transport assumption: that the within-pair slope equals the between-pair one. The rewrites can't check it. Astra suggests a small human-coded sample from the extension's strata, contrast and concession, to check it.
+  - Should the test serve an antithesis-only extension, or tiers 1–2 as a whole?
+
+2026-11-27 -- The extension's model-only codes are Jev's, and the sizing so far assumes run-based models (side agent's note, relayed by Brett). Jev returns probabilities from one call per passage, so its reaction to balance has to be measured on Jev, with an observation model for its probabilities. That's needed whatever else happens, since Jev's 16,370 extension codes already exist and Jev answers in the form test. Whether Muse and Claude also code tiers 1–2 (984 pairs, 3 runs: about $14 for Claude at the step-1 rate, nothing for Muse) is Brett's decision. `PROTOCOL.md` section 10 makes the extension wait on section 7's kappa bar, which is the same kind of gate as the withdrawn pass rule.
+
+2026-11-27 -- Jev carries the extension alone. Muse and Claude don't code the extra pairs (Brett: "Jev overlaps with 200 codes from everyone, right? From that, can you extrapolate? It's not clear to me why we'd need more coding across all of those extras").
+- **Jev's accuracy.** Jev is a rater on the 200, with Cathal, Rency, the adjudicator and the other models. So the measurement model estimates its error rates there, and its extension codes are read through them.
+- **Jev's reaction to form.** What the 200 can't pin is whether Jev's errors move with balance. The form test measures that on Jev directly, within pairs. Jev's answers are probabilities, which carry more per pair than modal codes. The joint model needs an observation model for them, and the sizing needs a Jev version. Both come next.
+- **Coverage.** The 200 hold 130 antithesis pairs, 50 contrast or concession pairs and 20 others. So Jev's calibration reaches tiers 1–2, and only thinly reaches tier 3 (15,386 "everything else" pairs).
+- **The extra human-coded sample: recommended against, for Brett to confirm.** Astra suggested one (triage entry above) to check the transport assumption. But the 200 already include 50 contrast and concession pairs. The recommendation is to report β under the assumption and under departures from it instead.
+
+2026-11-27 -- The panel doesn't have to clear a kappa bar (Brett: "Yes, the panel shouldn't have to clear a kappa bar as a gate"). The first amendment had already replaced the bar with the measurement model, but section 10 still said the extension "goes ahead only if the panel passes the bar". Section 7 also still had a "passes" test and an "if the panel fails" rule.
+- **Section 7** now reports the panel's kappas beside the coders' as a description.
+- **Section 10** says the extension's codes enter the measurement model as data.
+- **The amendment** now lists section 10 among the sections it governs.
+
+`PROTOCOL.md` also now records that Jev on the 200 and the form test were approved. Its SUMMARY line no longer says "awaiting approval".
+
+2026-11-27 -- The form test draws its rewrites from both relation groups, and the extra human-coded sample is skipped (Brett: "both groups, and skip the extra human sample").
+- **Pairs.** About 150 antithesis pairs (nearly all of tier 1's 158) and about 150 contrast or concession pairs drawn at random from tier 2's 826, controls included. Tier 3 stays out.
+- **In the model.** The form reaction is estimated for each group, not assumed to carry over from antithesis pairs.
+- **Cost.** The meaning check on about 300 rewrites is the main human cost.
+- **The transport assumption** (within-pair slope equals between-pair slope) is reported as an assumption, with β under departures from it, and not checked with a new human sample.
+
+`FORM-TEST.md` items 1 and 3 are updated.
+
+2026-11-27 -- The coders-plus-Jev model is built next, before the Muse and Claude run-count model, because the extension is Jev's (advisor, after Brett's "Jev overlaps with 200 codes"). Details are in `analysis/fake-data-2026-11-27-panel/README.md`, "Coders plus Jev".
+- **β is one effect for every relation group by default.** That's the registered estimand on the 200, and it's stated as an assumption. World J5 shows that adding the extension, which is mostly contrast and concession pairs, pulls a pooled β toward those groups when β differs by group.
+- **Jev's likelihood** was chosen after looking at its outputs on the 200, pooled, with no labels or balance. The simulation generates Jev with rounding and clipping the fit doesn't model.
+- **The order of runs** is a positive control first, then the main worlds, then mismatches one at a time, then the transport check.
+- **The rewrite rule for contrast and concession pairs** is drafted in `FORM-TEST.md` item 2, for a rhetorician to check.
+
+2026-11-27 -- For the extension estimate, β is partially pooled by relation group (Brett: "partially pooled"). Each group (antithesis; contrast, concession and the rest) gets its own β, drawn toward a common mean with SD `sbeta`, prior half-normal(0, 0.5).
+- **What gets compared.** "With and without the extra pairs" compares each group's β with itself, and reports the mean.
+- **The 200 for the abstract** keep the registered single β. The sizing fits D1 both ways.
+- **The code.** `formtest_jev.stan` has `beta_mode`, and every stage in `sim_formtest_jev.R` now fits the pooled model. The positive control was restarted on it.
+- **J5's truth** for the pooled mean is 0.375, the mean of 0.75 and 0.
+
+2026-11-27 -- With two relation groups, the prior on the pooling SD decides how far the two βs are pulled together, not the data (a side agent's note). This corrects "as much as the data warrant" in my message to Brett, and the single prior, half-normal(0, 0.5), in the entry above.
+- **What the sizing reports.** β is fitted with complete pooling, no pooling, and partial pooling at prior SDs 0.25, 0.5 and 1, in a world where β is the same in both groups (J1) and one where it differs (J5). The `pooling` stage of `sim_formtest_jev.R` runs this.
+- **What the paper reports.** It would show the same range.
+- **The code.** `formtest_jev.stan` takes `sbeta_sd` as data, adds a no-pooling mode, and reports the mean of the two group βs in every mode.
+
+2026-11-27 -- Codex took over the form-test sizing at Brett's request. The earlier runner was replaced by a 20-draw-per-cell positive control. The Stan likelihood now evaluates the paired Gaussian reports via their mean and difference. Its density matched the previous formula to a maximum relative difference of 4.5e-14 over 5,000 simulated inputs. Each scheduled fit stays in the output even if a fit or worker fails. Coverage summaries include Monte Carlo error at both interval levels.
+
+- **Protocol correction.** `FORM-TEST.md` now follows the joint-fit decision above. Each original enters once. The within-pair and between-pair slopes are distinct quantities. The sensitivity analysis varies their assumed relationship.
+- **Run agreement on the 200 (codes against codes).** All three Q1 answers agree on 168 Muse items and 178 Claude items. Q1 yes-counts for 0, 1, 2 and 3 yes answers are respectively 56, 16, 14, 114 and 50, 9, 11, 130. Among items with three Q1 yes answers, Q4 is unanimous for 103 of 114 Muse items and 124 of 130 Claude items. Across all nine Muse–Claude run combinations per item, Q1 yes versus non-yes agrees 1,573 times in 1,800 comparisons. These are targets for the simulation's answer rates and repeatability.
+
+2026-11-27 -- Brett approved the run-count plan in Roughdraft (`correspondence/2026-11-27-formtest-run-count-plan.md`, overall comment). `formtest_jev.stan` now has an optional Muse and Claude likelihood that shares the pair's latent state with the human reports and Jev. For each question the two raters get their own amount of pair variation and share a fraction of it. Across versions both pair effects persist. Each rater gets separate between-pair and within-pair slopes by relation group, with the rewrite shift estimated alongside them. The fitter keeps explicit unsure answers distinct from missing fields.
+
+- **Generator:** On codes alone, simulated marginal answer rates and Q1 agreement match the observed counts closely (fake-data README). Q4 shared variance also uses the 84 joint conventional reports out of 990 paired runs on items with three decisive answers from both raters. These matches are conditional on the generating values for latent-class separation.
+- **Smoke check:** RStan fitted a synthetic 200-pair dataset with and without run counts, and a small extension with rewrites and run counts, with zero divergences in all three fits. Maximum R-hat was 1.010–1.020 in the short fits. The full run-count calibration remains pending.
+
+2026-11-27 -- The Jev-only positive control returned all 200 fits (20 draws per cell). Under the matched data generator, the extension lowered the partially pooled mean β's posterior SD from 0.43–0.45 to 0.30–0.31. Both groups' rewrites lowered it to 0.29. Mean bias across the pooled designs was −0.01 to 0.06. The 95% intervals covered 19/20 with β = 0 and 20/20 with β = 0.75. The nonzero control's standardized errors had SD about 0.7. This is an initial calibration screen at fixed generating values.
+
+- **Diagnostics:** Zero divergences and 26 fits with maximum R-hat above 1.01. The two cases above 1.05 are being refitted with longer chains. The main stage has started with 20 draws per cell. It tests the effect of generating rounded, clipped Jev reports.
+- **Inputs and files:** The runner reads only the balance and design covariates for its synthetic populations. The control results are in `analysis/fake-data-2026-11-27-panel/results/formtest_jev_control_summary.tsv`. The matched-world precision gain has yet to be evaluated under the transport and measurement mismatches.
+
+2026-11-28 -- Rency approved *Constructions and Frames* abstract v11 by email ("I am happy with abstract-v.11"; text passed on by Brett on 2026-11-28, no send time given). With Cathal's approval of 26 November, both co-authors have approved v11. Both suggested a clarification in paragraph 4. Rency asked whether to say that the 130 antithesis pairs were "pre-labelled by the system", and Cathal suggested "130 pre-labelled antithesis by the system and 70 others". Nothing has been decided or sent. Claude Code (claude-opus-5-5) drafted v12 with one sentence changed ("130 labelled *antithesis* in the corpora, 70 not", 500 words with the title, counted as before) in the ignored `submission/cf-special-issue-2026/abstract-draft-2026-11-28-v12.md`, and a reply that would send it in the ignored `correspondence/2026-11-28-reply-abstract-labels.md`. The draft drops "by the system" because the relation labels are human annotations. GUM was "created through a classroom annotation project in which students learn to annotate" (Zeldes et al. 2025: 39). For GENTLE, "Annotation was conducted by the authors of this paper", with discourse relations annotated in rstWeb (Aoyama et al. 2023: 167). That claim covers the relation labels only, since some eRST signals were tagged automatically (Zeldes et al. 2025: 43). The wording, and whether to send v12, are Brett's choice. The alternatives are counted in the v12 file.
+
+2026-11-28 -- Two Harris articles sent by Rency with her approval were filed for the full paper, not the abstract: a new citation would cost words and reopen approval. They are Harris 2022, "Grammatical constructions and rhetorical figures: The case of chiasmus", *LACUS Forum* 46(1): 35–61, and Harris 2023, "Rules Are Rules: Rhetorical Figures and Algorithms", Studies in Computational Intelligence 1081: 217–259. Both were copied from `~/pdf-inbox` into `literature/isocolon-rhetoric/` with their `.md` files, and listed in `notes/literature-working-map.md`. Harris 2022's venue and year come from Harris 2026's reference list, which cites it as 2022c; Rency's filename said "2020b", and Crossref has no record. Harris 2023 was checked on Crossref. Neither has a bib entry yet, because neither is cited.
+
+2026-11-28 -- Abstract v12 is the version to submit to the *Constructions and Frames* guest editors (Brett). He sent the new paragraph-4 sentence ("130 labelled *antithesis* in the corpora, 70 not") to Cathal and Rency at 18:43 Toronto, reply-all, with "That's the only change from v11. So, I'll submit this version." The text was read back from Outlook Sent Items. v12 is `submission/cf-special-issue-2026/abstract-draft-2026-11-28-v12.md` (ignored), 500 words with the title. The submission email is drafted for Brett, not sent.
+
+2026-11-28 -- *Constructions and Frames* abstract submitted (Brett: "sent with CC"). It was v12, sent to Randy Allen Harris and Bracha Nir with Cathal and Rency in Cc, with a PDF set in the house style (`submission/cf-special-issue-2026/Reynolds-Twomey-Luan_CF-abstract.{tex,pdf}`, with a reference list from the project bibliography). The email is in the ignored `correspondence/2026-11-28-submission-to-guest-editors.md`. This meets the condition in point (g) of the 2026-11-22 entry: codes may be joined with labels and scores once Brett creates `analysis/coded-sample-2026-11-26/JOIN_ALLOWED`. It hadn't been created when this was logged.
+
+2026-11-28 -- Ship gate overridden for this commit (decision owner Brett, who chose "Override" when asked in the session; carried out by Claude Code, claude-opus-5-5). `build-integrity` was stale and `house-style` had never run. Both are overridden with the reason "manuscript unchanged since the last ship; this commit is analysis scripts, fake-data results and log entries". `make` built `main.pdf` cleanly (25 pages) before the commit. Also on Brett's choice, two items are kept out of the public repository and added to `.gitignore`: Astra's raw review of the form-test model (`analysis/fake-data-2026-11-27-panel/reviews/`) and `HANDOFF-TO-ASTRA-2026-11-27.md`.

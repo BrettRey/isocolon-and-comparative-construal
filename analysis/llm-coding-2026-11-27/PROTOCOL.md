@@ -1,5 +1,5 @@
 # Adjudication and LLM coding of the round-2 pairs: protocol (draft)
-<!-- SUMMARY: draft protocol for a blind human adjudicator on the 83 disputed pairs and a blind three-model panel on all 200 (third coder, terms-only antonymy check), with a later extension phase; only route probes have run · status: draft, awaiting Brett's approval · updated: 2026-11-27 -->
+<!-- SUMMARY: draft protocol for a blind human adjudicator on the 83 disputed pairs and a blind three-model panel on all 200 (third coder, terms-only antonymy check), with a later extension phase; only route probes have run · status: approved by Brett 2026-11-27, with amendments; full run on the 200 in progress · updated: 2026-11-27 -->
 
 Drafted by Claude Code (claude-opus-5-5) on 2026-11-27 at Brett's request ("draft the protocol; you'll run the model(s) blind, so they don't have access to their memories, the readme, the folder, etc."). It was revised the same day after Brett's points:
 - a human adjudicator could look at only the pairs the coders dispute;
@@ -13,13 +13,13 @@ Drafted by Claude Code (claude-opus-5-5) on 2026-11-27 at Brett's request ("draf
   - Every rater is a noisy reading of each pair's latent class, with error rates the model estimates. That means Cathal, Rency, the adjudicator, and each model with its runs grouped.
   - The balance link is estimated in the same model.
   - It runs on fake data first, and a posterior predictive check follows.
-  - Extension is decided by simulated precision, not a gate.
+  - Extension is decided by simulated precision, not a gate. The extension's codes enter the model as data, with an observation model for each rater, and β is reported with and without them. The panel doesn't have to clear section 7's bar first (Brett: "the panel shouldn't have to clear a kappa bar as a gate").
   - The like-for-like agreement table in section 7 stays, as a description.
 - **The models share one machine reading in that model** (Brett: "1 yes"). Treating the models as independent raters becomes a cautionary arm. The fake-data check is in `analysis/fake-data-2026-11-27-panel/`. It isn't mentioned in the abstract.
-- **Jev is piloted, and a form-sensitivity test is written up** (Brett: "2 yes"). The pilot is on the 40 calibration pairs and the 60 pilot term pairs (`FORM-TEST.md`). **Proposed, not yet approved:**
+- **Jev is piloted, and a form-sensitivity test is written up** (Brett: "2 yes"). The pilot is on the 40 calibration pairs and the 60 pilot term pairs (`FORM-TEST.md`). Both of these were approved by Brett on 2026-11-27 ("2 approve", and Jev "not just on the 200 pairs but on a much larger set"):
   - Jev as a fourth machine rater on the 200, on question 1, a whole-unit question 4 asked in both directions, and terms alone;
-  - the form-sensitivity test itself.
-  - Sections 2, 6, 7 and 9 below should be read with this in mind. Their two-of-three rules and the bar are kept only as descriptive summaries.
+  - the form-sensitivity test itself, which records every run, 10 per version.
+  - Sections 2, 6, 7, 9 and 10 below should be read with this in mind. Their two-of-three rules and the bar are kept only as descriptive summaries.
 - **Astra runs by hand in ChatGPT Temporary Chat,** in batches of 20 passages or 50 term pairs. The OpenRouter account has no credit, and scripting the web app is barred by OpenAI's consumer terms (`astra_batches.py`).
 
 ## Decisions for Brett
@@ -204,9 +204,8 @@ These figures compare codes with codes. They join nothing with labels or scores,
 | Antonym class (question 1 yes with question 4 "opposites", against the rest), binary kappa | 0.41 |
 | Question 4 on the pairs both call yes | 80%, kappa 0.42 (60 pairs) |
 
-- **The bar.** The panel passes if the mean of its kappas with the two coders is at least the coders' kappa with each other, on the first two measures. Each model is also reported on its own, with bootstrap 95% intervals throughout.
-- **What the bar can't show.** The antonym class has 9 positives for Cathal and 18 for Rency, so its kappa is very imprecise. Passing means the panel is not detectably further from each coder than they are from each other. It doesn't mean it's as good as either of them.
-- **If the panel fails.** Its arms are still reported, labelled exploratory, with these figures. There's no extension without a new decision from you.
+- **The comparison.** The table reports the mean of the panel's kappas with the two coders beside the coders' kappa with each other, on the first two measures. It's a description, not a bar (amendments above). Each model is also reported on its own, with bootstrap 95% intervals throughout.
+- **What the comparison can't show.** The antonym class has 9 positives for Cathal and 18 for Rency, so its kappa is very imprecise. A panel kappa as high as the coders' would mean only that the panel is not detectably further from each coder than they are from each other. It wouldn't mean it's as good as either of them.
 - **The 200 are a one-shot test set.** Prompts are frozen after the pilot. Once any figure on the 200 has been seen, no prompt changes. A rerun would be a new, labelled arm.
 
 ## 8. Pilot
@@ -236,7 +235,7 @@ It computes no agreement figures. Then I report what it measured and you approve
 
 ## 10. Extension (a later phase, with its own protocol)
 
-This phase goes ahead only if the panel passes the bar.
+The extension's codes enter the measurement model as data (amendments above). Its fake-data sizing is in `analysis/fake-data-2026-11-27-panel/`.
 - **Size.** N comes from a fake-data power run at the antonym rate the panel shows on the 200. That rate is a count of codes, not a guess.
 - **Order of pairs.** All pairs are non-Reddit GUM and GENTLE pairs outside the 200 and the 40:
   1. the remaining antithesis pairs (the 292 neither calibration nor Reddit, minus the 130 coded: up to 162, fewer if some units can't be located in context);

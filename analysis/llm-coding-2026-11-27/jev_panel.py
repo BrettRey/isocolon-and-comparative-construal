@@ -18,6 +18,8 @@ exactly as STEP1 shows them.
   python3 analysis/llm-coding-2026-11-27/jev_panel.py pilot [--workers 4]
   python3 analysis/llm-coding-2026-11-27/jev_panel.py terms DIR --pairs FILE [--workers 4]
   python3 analysis/llm-coding-2026-11-27/jev_panel.py q4x DIR    # question 4, direction x option order
+  python3 analysis/llm-coding-2026-11-27/jev_panel.py extension --tier 1 [--limit N]   # frozen set, resumable
+  python3 analysis/llm-coding-2026-11-27/jev_panel.py extension --tier 0                 # the 200
 
 Outputs go under rater_app/responses/llm-pilot/ (ignored by git); the seal applies as for the
 other routes (score_terms.py refuses LLM- ids).
@@ -41,6 +43,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_panel as rp  # noqa: E402
 
 MODEL = "jev-1.14.0"
+ATTEMPTS = 5
+EXT = rp.ROOT / "rater_app/responses/llm-extension"
 EX_OPP = "Two things presented as opposed or contrasting: win / lose, major negotiations / minor adjustments, false hopes / real help. Two different things that are merely side by side don't count."
 
 Q1 = {
@@ -97,6 +101,14 @@ def q_step1() -> dict:
     return qs
 
 
+def q_frozen() -> dict:
+    """The set frozen after the pilot (DECISIONS 2026-11-27): question 1 in three wordings,
+    question 4 in both directions with plain options and both orders."""
+    qs = {f"q1_{k}": choice(v, Q1_CRIT) for k, v in Q1.items()}
+    qs.update(q_q4x())
+    return qs
+
+
 def q_step2() -> dict:
     return {f"s2_{k}": choice(v, S2_CRIT) for k, v in S2.items()}
 
@@ -119,7 +131,9 @@ def call(state: dict, qs: dict, raw_dir: Path, name: str) -> dict:
         sf, qf = Path(td) / "state.json", Path(td) / "questions.json"
         sf.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
         qf.write_text(json.dumps(qs, ensure_ascii=False), encoding="utf-8")
-        for attempt in (1, 2):
+        for attempt in range(1, ATTEMPTS + 1):
+            if attempt > 1:
+                time.sleep(min(60, 2 ** attempt))  # back off on 429/529 and other failures
             t0 = time.time()
             p = subprocess.run(["tsq", "ask", "--raw", "-m", MODEL, "--questions", str(qf), "-f", str(sf)],
                                capture_output=True, text=True, timeout=300)
@@ -132,7 +146,7 @@ def call(state: dict, qs: dict, raw_dir: Path, name: str) -> dict:
                     return {"name": name, "ok": True, "attempt": attempt, "secs": round(secs, 2), "resp": r}
             except json.JSONDecodeError:
                 pass
-        return {"name": name, "ok": False, "attempt": 2, "secs": round(secs, 2), "err": p.stderr[-500:]}
+        return {"name": name, "ok": False, "attempt": ATTEMPTS, "secs": round(secs, 2), "err": p.stderr[-500:]}
 
 
 def sha(s: str) -> str:
@@ -189,6 +203,60 @@ def q4x(d: Path, workers: int) -> None:
     manifest(d, "q4x", qs, items=len(items), ok=sum(r["ok"] for r in res), wall=round(time.time() - t0, 1), log=log)
 
 
+def extension(tier: int, workers: int, limit: int | None) -> None:
+    """Frozen questions on one tier of the extension pool (build_extension.py). Resumable: an item
+    whose raw reply already parsed is not sent again."""
+    qs = q_frozen()
+    if audit(qs):
+        sys.exit(f"refused: banned words in the questions: {audit(qs)}")
+    if tier == 0:  # the 200
+        items = rp.load_items(rp.PAGES["full"])[:limit]
+        d = rp.OUT_BASE["full"] / "jev-full"
+    else:
+        items = json.loads((EXT / "extension_items.json").read_text(encoding="utf-8"))["items"]
+        by_tier = json.loads((EXT / "manifest.json").read_text())["by_tier"]
+        lo = sum(by_tier[str(t)] for t in range(1, tier))
+        items = items[lo:lo + by_tier[str(tier)]][:limit]
+        d = EXT / f"jev-tier{tier}"
+    (d / "raw").mkdir(parents=True, exist_ok=True)
+
+    def done(it):
+        f = d / "raw" / f"{it['id']}.json"
+        return json.loads(f.read_text()) if f.exists() else None
+
+    todo = [it for it in items if done(it) is None]
+    t0 = time.time()
+
+    def one(it):
+        r = call(state_step1(it), qs, d / "raw", it["id"])
+        if r["ok"]:
+            (d / "raw" / f"{it['id']}.json").write_text(json.dumps(r["resp"]), encoding="utf-8")
+            for f in (d / "raw").glob(f"{it['id']}.a*"):
+                f.unlink()
+        return r
+
+    with ThreadPoolExecutor(workers) as ex:
+        res = list(ex.map(one, todo))
+    rows, toks, models = [], 0, set()
+    for it in items:
+        resp = done(it)
+        if not resp:
+            continue
+        toks += resp.get("usage", {}).get("input_tokens", 0)
+        models.add(resp.get("model"))
+        a = resp["answers"]
+        rows.append({"coder": "LLM-jev", "item_id": it["id"],
+                     **{f"p_yes_{k}": a[f"q1_{k}"]["probabilities"]["yes"] for k in Q1},
+                     **{f"p_opp_{q[4:]}": a[q]["probabilities"]["opposites"] for q in qs if q.startswith("q4x_")}})
+    write(d, "codes_jev.tsv", rows)
+    m = {"tier": tier, "items": len(items), "coded": len(rows), "sent_this_run": len(todo),
+         "failed_this_run": sum(not r["ok"] for r in res), "wall_this_run": round(time.time() - t0, 1),
+         "input_tokens_all_coded": toks, "returned_models": sorted(m for m in models if m),
+         "questions_sha256": sha(json.dumps(qs, sort_keys=True)), "route": "tsq ask --raw -m " + MODEL}
+    (d / "manifest.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
+    print(json.dumps(m, indent=1))
+
+
 def terms(d: Path, pair_file: Path, workers: int) -> None:
     qs = q_step2()
     if audit(qs):
@@ -237,13 +305,17 @@ def manifest(d: Path, step: str, qs: dict, log: list, **kw) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["pilot", "terms", "q4x"])
+    ap.add_argument("cmd", choices=["pilot", "terms", "q4x", "extension"])
+    ap.add_argument("--tier", type=int)
+    ap.add_argument("--limit", type=int)
     ap.add_argument("dir", nargs="?")
     ap.add_argument("--pairs")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     if a.cmd == "pilot":
         pilot(a.workers)
+    elif a.cmd == "extension":
+        extension(a.tier, a.workers, a.limit)
     elif a.cmd == "q4x":
         q4x(Path(a.dir), a.workers)
     else:

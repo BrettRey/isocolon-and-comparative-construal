@@ -1,7 +1,7 @@
 # Form-sensitivity test for the model raters
-<!-- SUMMARY: proposed amendment: rewrite units to break their parallelism with the meaning kept, and measure how far the model raters' answers move; estimates the shared reading's balance term that the 200 can't pin; plus the Jev pilot's wording result · status: proposal, for Brett's approval; nothing run · updated: 2026-11-27 -->
+<!-- SUMMARY: proposed amendment: rewrite units to break their parallelism with the meaning kept, and measure how far the model raters' answers move; estimates the shared reading's balance term that the 200 can't pin; plus the Jev pilot's wording result · status: approved by Brett 2026-11-27 ("2 approve"); sizing simulation in progress, nothing run on real pairs · updated: 2026-11-27 -->
 
-Proposed by Claude Code (claude-opus-5-5) on 2026-11-27, at Brett's request ("2 yes"). **Nothing here has run.** It needs Brett's approval, and its analysis has to wait for `JOIN_ALLOWED` (below).
+Proposed by Claude Code (claude-opus-5-5) on 2026-11-27, at Brett's request ("2 yes"), and approved by him the same day ("2 approve"). Nothing has run on real pairs. Its analysis has to wait for `JOIN_ALLOWED` (below).
 
 ## Why
 
@@ -13,24 +13,34 @@ So on the 200 the models add almost nothing about the balance effect itself. Pai
 
 ## Design
 
-1. **Pairs.** Take pairs from the extension pool (`PROTOCOL.md` section 10): antithesis pairs outside the 200 and the 40, not from Reddit. That keeps the 200 a one-shot test set, and the test serves the extension directly. Its estimate carries over to the 200 only as an assumption, which the paper would state.
+1. **Pairs.** Take pairs from tiers 1–2 of the extension pool (`PROTOCOL.md` section 10), outside the 200 and the 40, and not from Reddit. That keeps the 200 a one-shot test set, and the test serves the extension directly. Its estimate carries over to the 200 only as an assumption, which the paper would state.
+
+   The pairs come from both relation groups (Brett, 2026-11-27: "both groups"): about 150 antithesis pairs, nearly all of tier 1's 158, and about 150 contrast or concession pairs from tier 2's 826, drawn at random. Controls are included in those counts. The model then estimates the form reaction for each group, rather than assuming antithesis pairs speak for the rest. The fake-data sizing says a run-scale effect may need about 300 rewrites. Tier 3 stays out of the test.
 2. **Rewrites.** For each pair, write a version of one unit that breaks the parallelism while keeping:
    - the meaning;
-   - the opposed words;
-   - the construction marker (*not*, *than*, *instead*).
+   - for antithesis pairs, the opposed words and the construction marker (*not*, *than*, *instead*);
+   - for contrast and concession pairs, the two things set against each other, the words or propositions in contrast, and the connective that marks the relation (*but*, *although*, *while*, *whereas*, *yet*, *however*), in its original position relative to the units.
+
+   The second rule is a first draft by Claude Code. A rhetorician should check it before any rewrites are drafted, since what has to survive a rewrite for a concession to stay a concession is a rhetorical judgment.
 
    Ways to break it include changing the syntax (clause to phrase, active to passive), adding or dropping a modifier, and moving material across the unit boundary. The rewrite must lower the pair's balance score, checked with the registered scorer. That check uses only the rewrite's own score against its original's, and no codes.
-3. **Who writes them.** A model outside the panel drafts them, and a person checks each for meaning. The checker should be a rhetorician, Cathal or the adjudicator, not Brett (per the standing rule). A rewrite that fails the check is dropped, not repaired.
-4. **Who answers.**
-   - Jev, with all three wordings: cheap, and it takes seconds.
-   - Muse and Claude, with the frozen prompts.
-   - Astra only on a subset, because each batch is a chat Brett runs by hand.
+
+   The registered scorer reads the GUM parse, and a rewrite has none. So both versions of a pair are scored from the same automatic parser, and the check compares those two scores, never a rewrite's automatic score with its original's GUM score.
+
+   **Controls.** A third of the pairs get a control rewrite instead. It changes about as much text (a synonym, a reordering inside a unit), leaves balance unchanged by the same scorer, and passes the same meaning check. Rewriting itself may change the models' answers. The controls measure that, so it isn't read as an effect of balance.
+3. **Who writes them.** A model outside the panel drafts them, and a person checks each for meaning. At about 300 pairs, that check is the test's main cost in human time. The checker should be a rhetorician, Cathal or the adjudicator, not Brett (per the standing rule). A rewrite that fails the check is dropped, not repaired.
+4. **Who answers.** Every run's answer is recorded, not only the modal code (Brett, 2026-11-27: "record every run, 10 per version").
+   - **Jev** answers with all three wordings. It returns probabilities from one call per passage, so it has no runs to repeat. It's cheap, and it takes seconds.
+   - **Muse and Claude** answer with the frozen prompts, 10 runs per version. At 150 pairs that's 3,000 codings per model. Claude's step-1 rate on the 200 ($2.90 for 600 codings) puts it at about $15; Muse runs on Brett's plan.
+   - **Astra** answers only a subset, because each batch is a chat Brett runs by hand.
+
+   The fake data show why the runs matter. With modal codes, 150 rewrites detect a form effect in at most 40% of draws, and usually far fewer. Keeping 10 runs per version detects it far more often (`analysis/fake-data-2026-11-27-panel/README.md`, "Benchmark").
 5. **Randomisation.**
    - In any one run, each pair appears in one version only.
    - Batches mix originals and rewrites, and the version is swapped between runs, so no batch shows both versions of a pair.
    - The rendered page carries no mark of which version it is.
-6. **Estimand.** The change in a model's log-odds of answering "opposites", and of answering yes to question 1, per SD of balance, within pairs. The model is hierarchical, with the pair, the model and the version. That's the quantity `kap` stands for. It enters the shared-reading model as an informative prior on `kap`, and the fits with and without it are reported side by side.
-7. **Size.** Set by simulated precision before anything runs. The question is how many pairs it takes to pin `kap` closely enough that extension pairs would add useful precision about the balance effect. I'll run that simulation if you approve the design.
+6. **Estimand.** The within-pair change per SD of balance in Q1 opposition and Q4 conventional-opposition reports. For Muse and Claude, the scale is the log-odds of a run's answer, with Q4 conditional on a Q1 yes. For Jev, it is the change in the mean clipped logit of its probabilities. The joint fit includes each original once and estimates a separate slope across originals. Extending the within-pair estimate to that slope requires a transport assumption. Report β with and without the extension, and under departures from that assumption.
+7. **Size.** Use simulated calibration and precision before running the form test. The decision concerns how much precision the extension adds to β, how that gain depends on the rewrite design, and how many rewrites a rhetorician would need to check. The simulation is in `analysis/fake-data-2026-11-27-panel/` (README, "Coders plus Jev").
 
 ## The seal
 

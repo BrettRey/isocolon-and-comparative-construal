@@ -58,3 +58,7 @@ analysis/fake-data-2026-10-22/results/coding_summary.tsv
 analysis/fake-data-2026-10-22/results/coding_v4_summary.tsv
 analysis/fake-data-2026-10-22/results/sim_coding_manifest.json
 analysis/fake-data-2026-10-22/results/coding*run.log
+
+# Kept out of the public repo (raw agent output; internal handoff)
+analysis/fake-data-2026-11-27-panel/reviews/
+HANDOFF-TO-ASTRA-2026-11-27.md

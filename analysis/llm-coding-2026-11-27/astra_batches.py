@@ -15,6 +15,7 @@ in DECISIONS, 2026-11-27.
   copy DIR NAME                   put batch NAME on the clipboard
   take DIR NAME                   read Astra's reply from the clipboard, save it, check it
   run DIR STEP [--routes muse,claude] [--workers 2]   send every batch of STEP (1 or 2) to the CLI routes
+  session DIR STEP                Brett's terminal loop for Astra: clipboard out, reply back, checked, saved
   finish DIR                      write codes_step1.tsv / terms_alone.tsv / term_sources.tsv and a manifest
 
 Batches, the key (batch, number -> item id) and replies stay under the ignored
@@ -142,9 +143,54 @@ def check(d: Path, name: str, text: str) -> tuple[list, list[str]]:
     return got, problems
 
 
+def unescape(text: str) -> str:
+    """Undo the escapes a chat window adds when a reply is pasted as markdown."""
+    return text.replace("\\\n", "\n").replace("&#x20;", " ").replace("\\[", "[").replace("\\]", "]")
+
+
+def session(d: Path, step: int) -> None:
+    """Interactive loop for Brett's terminal: each batch's prompt goes on the clipboard; he runs it
+    in a fresh ChatGPT Temporary Chat, copies the reply, presses Enter; the reply is checked and
+    saved. Resumable: batches with a valid saved reply are skipped."""
+    names = sorted(f.stem for f in (d / "batches").glob(f"s{step}-*.txt"))
+    out = d / "replies" / "astra"
+    out.mkdir(parents=True, exist_ok=True)
+
+    def valid(n):
+        f = out / f"{n}.txt"
+        return f.exists() and not check(d, n, f.read_text(encoding="utf-8"))[1]
+
+    todo = [n for n in names if not valid(n)]
+    print(f"{len(names) - len(todo)} of {len(names)} batches already done; {len(todo)} to go.")
+    print("For each: paste into a NEW Temporary Chat (gpt-6.2, thinking high, no web search),")
+    print("copy the reply with ChatGPT's copy button, then press Enter here. s = skip, q = quit.\n")
+    for i, n in enumerate(todo, 1):
+        prompt = (d / "batches" / f"{n}.txt").read_text(encoding="utf-8")
+        subprocess.run(["pbcopy"], input=prompt, text=True, check=True)
+        while True:
+            ans = input(f"[{i}/{len(todo)}] {n} is on the clipboard. Enter when you've copied the reply: ").strip().lower()
+            if ans == "q":
+                return
+            if ans == "s":
+                break
+            text = unescape(subprocess.run(["pbpaste"], capture_output=True, text=True).stdout)
+            if text.startswith(rp.SYSTEM) or text.strip() == prompt.strip():
+                print("  The clipboard still holds the prompt, not the reply. Copy the reply and press Enter.")
+                continue
+            got, problems = check(d, n, text)
+            if problems:
+                print(f"  Not saved: {problems[:3]}. Re-copy the whole reply and press Enter, or s to skip.")
+                continue
+            (out / f"{n}.txt").write_text(text, encoding="utf-8")
+            print(f"  saved: {len(got)} answers valid")
+            break
+    left = [n for n in names if not valid(n)]
+    print("All done." if not left else f"Still to do: {', '.join(left)}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build1", "build2", "copy", "take", "run", "finish"])
+    ap.add_argument("cmd", choices=["build1", "build2", "copy", "take", "run", "finish", "session"])
     ap.add_argument("arg")
     ap.add_argument("name", nargs="?")
     ap.add_argument("--runs", type=int, default=1)
@@ -172,6 +218,8 @@ def main() -> None:
         run_cli(d, int(a.name), a.routes.split(","), a.workers)
     elif a.cmd == "finish":
         finish(d)
+    elif a.cmd == "session":
+        session(d, int(a.name))
 
 
 def run_cli(d: Path, step: int, routes: list[str], workers: int) -> None:
