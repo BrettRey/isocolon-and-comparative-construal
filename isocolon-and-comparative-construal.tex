@@ -50,150 +50,19 @@ these comparative and co-ordinative relations. Whether balanced form
 changes readers' interpretations remains an experimental question.
 \end{abstract}
 
+% Cathal and Rency's part (framing and theory), separated out on 2026-11-29. The earlier draft is in
+% sections/framing-and-theory.tex, which isn't compiled.
 \section{Introduction}
 
-Rhetorical theory has long treated figures as patterned forms with
-argumentative force. In that tradition,
-\term{isocolon} joins two kinds of evidence that are easy to confuse:
-formal balance between adjacent cola, short rhetorical units in sequence,
-and a reader's sense that the units
-invite comparison. The motivating claim is simple. When writers place two
-clauses or phrases in balanced form, they may present the comparison
-between them as more explicit, pointed, or forceful.
-
-This paper asks how much of that claim can be tested without a reader
-experiment. The answer depends on the explanatory level. At the
-reader-response level, the claim says that isocolon changes what readers
-notice or how forcefully they construe a relation. Corpus evidence alone
-can't show that. At the textual level, the claim turns distributional:
-writers may preferentially use balanced form where they construe two
-units as comparable. That claim is testable.
-
-The corpus test uses a narrow hypothesis. When a discourse relation presents two
-adjacent units as comparable co-members, the pair should show more
-formal balance than pairs expressing cause, condition, elaboration,
-sequence, or other non-comparative relations. A discourse relation is the
-annotated link between two stretches of text: for example, one unit may
-contrast with another, explain it, elaborate it, or continue a sequence.
-The study uses the
-Georgetown University Multilayer (GUM) corpus and enhanced Rhetorical
-Structure Theory (eRST) annotations because they provide genre-diverse
-texts, discourse-relation labels, and signal annotation
-\citep{zeldes2017GUMCorpus,zeldesEtAl2025eRST}.
-
-We use a constructed composite formal-balance score to make that comparison.
-For every adjacent pair, the composite formal-balance score measures how
-much the two units resemble each other in length, surface syntax, and
-lexical material. It's graded, not binary: high values of the composite
-formal-balance score indicate strong formal resemblance, not confirmed
-rhetorical figures.
-
-The analysis uses the eRST relation export: mostly GUM, plus the smaller
-GENTLE challenge set. The Rhetorical Structure Theory (RST) Signalling
-Corpus is now available locally under a restricted license, but it doesn't
-enter the quantitative results reported here. It is reserved for a separate
-aggregate label-crosswalk pass against a broader inventory of
-coherence-relation signals.
-
-The pattern refines the rhetorical claim. Relations in the broad target
-family are more formally balanced than matched non-target relations, but
-the largest effects for that family occur exactly
-where a grammar-driven co-ordination account is strongest: lists and
-disjunctions. Ordinary adversative contrast is smaller but cleaner,
-because it survives inside an adversative-only comparison. Antithesis
-alone is near zero, and concession is negative. The pattern suggests that
-formal balance, especially parison-like syntactic parallelism, tracks
-some acts of comparative construal better than it tracks the inherited
-relation name \term{antithesis}.
+[To be written by Cathal Twomey and Rency Luan.]
 
 \section{Rhetorical figures as form-function pairings}
 
-The analysis starts from Fahnestock's account of rhetorical
-figures as form-function pairings. In her work on scientific argument and
-rhetorical style, figures are recurrent formal arrangements that can
-epitomize lines of
-reasoning \citep{fahnestock1999RhetoricalFiguresScience,fahnestock2011RhetoricalStyle}.
-That view gives the corpus prediction. If a figure
-serves an argumentative operation, then the figure should be
-distributed unevenly across the discourse contexts where that operation
-is being performed.
-
-Fahnestock's discussion of the figures of argument speaks directly to
-this project. \term{Isocolon} concerns approximate equality in the
-length of adjacent cola, while \term{parison} concerns similarity of
-grammatical structure.
-
-The two often co-occur, but the properties differ.
-A pair can be close in length without being syntactically
-parallel, and it can be syntactically parallel without being closely
-balanced in length. The classical tradition links both to comparison and
-contrast because similar form can make two units cohere as an
-argumentative set \citep{fahnestock2011RhetoricalStyle}.\footnote{The Greek terms motivate hypotheses here; the corpus tests the
-mappings.}
-
-A figure can help make a relation salient without being
-obligatory whenever the relation is present. For the corpus test, uneven
-distribution is expected, and frequency by itself gives no direct measure
-of the rhetorical value of the figure.
-
-The same point motivates computational work on rhetorical figures.
-\textcite{harrisDimarco2017RhetoricalFiguresComputation} argue that
-figural form is often iconically related to discourse function, so
-surface patterning can provide evidence about pragmatic and argumentative
-actions.\footnote{A musical setting can add iconic figuration not
-originally present in the lyrics. In Handel's \textit{Semele}, the air
-\enquote{Myself I shall adore} is sung by the title character while she
-gazes into an enchanted mirror, and the music first sets the text's two
-clauses in their original order, then later reverses them: \enquote{Myself
-I shall adore, If I persist in gazing [\ldots] If I persist in gazing,
-Myself I shall adore}. \textcite[386--91]{twomey2020CatchSong} reads the
-resulting antimetabole as \enquote{large-scale word-painting: a statement
-followed by its own mirror image}.} \textcite{harrisEtAl2018AnnotationSchemeRhetoricalFigures}
-develop an annotation scheme for figures in part because figure
-identification requires attention to both formal regularity and
-rhetorical role. \textcite{lawrenceEtAl2017HarnessingRhetoricalFigures}
-make the parallel point for argument mining: rhetorical figures can
-identify regions where argumentative work is being done, but only if
-formal detection is connected to the content and relation being advanced.
-
-Together, these studies motivate the working assumption. The analysis
-pairs surface balance with a discourse relation that makes two units
-available for comparison. The operational question asks whether formal
-balance, separated into isocolonic length balance, parison-like syntactic
-parallelism, and lexical echo, is higher in the relations where
-rhetorical theory predicts that balance has value.
+[To be written by Cathal Twomey and Rency Luan.]
 
 \section{From candidate form to rhetorical function}
 
-The primary methodological challenge concerns over-attribution. Repetition and
-parallelism are common in ordinary text, and only some instances have the
-rhetorical force that figure theory cares about. Work on automatic
-chiasmus detection makes the problem vivid. \textcite{dubremetzNivre2018FigureDetection}
-show that trivial repetition patterns are easy to find, but repetitions
-with rhetorical effect are much harder to separate from accidental or
-irrelevant patterns. They treat figure detection as a ranking
-problem instead of a clean binary classification problem. The problem is
-not finding parallelism. The problem is persuading it to mean something.
-
-That lesson carries over to isocolon and parison. Exact repetition, list formatting,
-dialogue formulas, quoted slogans, and segmentation artifacts can all
-look formally balanced. Some are rhetorically relevant, but many aren't
-instances of the target phenomenon. Recent survey work makes the broader
-point: rhetorical figure detection remains limited by small datasets,
-inconsistent definitions, and over-reliance on rule-based surface cues
-\citep{kuehnMitrovic2024ElephantRoom,kuehnEtAl2024LesserKnownRhetoricalFigures}. A credible corpus
-test should use surface measures cautiously, validate them
-against human judgment, and avoid treating high balance as equivalent to
-a gold figure label.
-
-The analysis below follows that strategy. The composite formal-balance
-score is a continuous outcome in the distributional analysis and a
-ranking score in validation. It ranks adjacent relation pairs by how much
-measurable formal balance they display. The qualitative audit then asks whether
-top-ranked examples are plausible formal-balance candidates after
-excluding exact repetition, dialogue formulas, and other false-positive
-types. This narrower aim is the right target for a first rhetorical-function
-test; automatic figure recognition would be a different task.
+[To be written by Cathal Twomey and Rency Luan.]
 
 \section{Corpus and measurement}
 
@@ -984,36 +853,11 @@ This literature gives the project a stronger comparative baseline. If
 formal balance behaves like a discourse signal, then it should be
 testable alongside other signal types in the discourse-signalling inventory.
 
+% Cathal and Rency's part (conclusion), separated out on 2026-11-29. The earlier draft is in
+% sections/conclusion.tex, which isn't compiled.
 \section{Conclusion}
 
-A corpus study can't prove that isocolon makes readers perceive
-comparison as more forceful. It can test a cleaner textual claim: writers
-use formal balance unevenly across discourse relations, and the relations
-most associated with comparable-set construals should show more of it.
-These results support that claim for the broad target family of
-comparison-like and co-ordinative relations, with the largest effects in
-lists and disjunctions and the cleaner non-enumerative effect in
-adversative contrast.
-
-The analysis gives selective support to \term{antithesis} as an inherited
-figure label. The effect for the narrow adversative family stays small, and the
-discourse-relation label \mention{adversative-antithesis} sits close to
-zero. That finding sharpens the mapping between relation labels and
-classical figures. The strongest signal comes from parison-like
-parallelism. Isocolon narrowly understood as length balance contributes
-less to the main effect for the composite formal-balance score. Balanced
-form remains a rhetorical resource, and the
-corpus evidence supports a claim about comparable-set construals
-and formal balance more securely than a claim about equal cola alone.
-
-The robustness checks sharpen that conclusion. Length balance appears
-under mean-length conditioning without maximum length, while parison leads
-the main model for the composite formal-balance score. The joint-only
-comparison also shows that a large share of the effect for the broad target
-family comes from co-ordination itself. The stratified permutation check
-places the observed effects above document, length, punctuation, and
-explicitness-matched shuffled-label baselines. The result maps where
-measurable figural form becomes distributionally useful.
+[To be written by Cathal Twomey and Rency Luan.]
 
 \section*{Data and code availability}
 
