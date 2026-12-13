@@ -673,3 +673,22 @@ This replaces the form test's "not Brett" for this experiment. That rule came fr
 - **`prereg/sealed-2026-10-23/abstract-draft-2026-10-23-v4.md`:** three sentences of the internal status note about circulating the draft are cut; the abstract is unchanged.
 - **Consequence:** these two copies no longer match their fingerprints; the other seven do, and the prediction can be checked in the fake-data README and `STATUS.md`. The originals stay in the ignored `sealed/` folder.
 - **Payload:** Brett approved the payload listed in the session for commit and push, without the staged rename of the manuscript and PDF.
+
+2026-12-13 -- The coder labels ("Coder 1", "Coder 2") still matter, so nothing public may make them decodable. Brett answered "yes" to a message from Claude Code (claude-opus-5-5) that asked two things: whether the labels still matter (recommended: yes), and whether to commit the late-November analysis files. Claude Code took the yes to cover both.
+- **Why it's needed:** `STATUS.md` has been public since 26–27 November and describes each coder's working habits by name. The labels can be decoded only if some public text attaches a label to one of those habits or to a matching per-coder figure. As of this entry, no tracked file attaches a label to a coder's habit or figures.
+- **The rule:**
+  - The paper, its supplement and the public files never attach a coder label to a working habit or per-coder figure that the named notes give. Such habits are reported unlabelled ("one coder…, the other…") or in aggregate.
+  - New notes on how each coder worked go in the ignored `correspondence/`, not in `STATUS.md` or `DECISIONS.md`.
+- **Applied today:** a draft line in `analysis/coded-sample-2026-11-26/TERMS-ONLY-RATERS.md` that described one coder's habit under a label was reworded before the file was first committed.
+- **Not done:** removing the named details from the current `STATUS.md` was offered and not taken up. Git history would keep them anyway.
+
+2026-12-13 -- Late-November analysis files committed after a check for results, blinding problems and restricted data (Brett: "yes").
+- **What's committed:**
+  - the expert-experiment and terms-only designs;
+  - the terms-only rater procedure;
+  - `run_registered.R`;
+  - the expert fake-data scripts, README and summaries;
+  - the revision feasibility count, the revision pilot and the revision study (code and design; their results stay in the ignored `run/` folders);
+  - the 8 December literature note.
+- **Left out:** the expert fake-data draw files (2.5 MB). They're ignored as regenerable, as in `analysis/fake-data-2026-10-22/`.
+- **Kept:** the Fir allocation names and scratch paths in the revision-study scripts and READMEs, so the jobs can be rerun as written. They aren't credentials.

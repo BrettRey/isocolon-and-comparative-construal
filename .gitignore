@@ -49,6 +49,7 @@ submission/
 # Regenerable analysis intermediates (rebuild with the scripts beside them)
 analysis/fake-data-2026-10-22/cache/
 analysis/fake-data-2026-10-22/results/*draws*.tsv
+analysis/fake-data-2026-11-28-experts/results/*draws*.tsv
 
 # Working copies of the sealed files; the published copies are in prereg/sealed-2026-10-23/ (seal lifted 2026-12-13, see PREREGISTRATION-SEAL.md)
 sealed/

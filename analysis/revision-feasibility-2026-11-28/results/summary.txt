@@ -1,0 +1,4 @@
+en.wikipedia.org: 20 docs sampled (1 failed), 846 pairs; added_or_moved 414, unmatched_at_snapshot 245, revised 143, unchanged 44 | target relations: 131 pairs, revised 16
+en.wikinews.org: 43 docs sampled (0 failed), 2066 pairs; added_or_moved 713, unchanged 628, unmatched_at_snapshot 592, revised 133 | target relations: 242 pairs, revised 21
+en.wikivoyage.org: 18 docs sampled (1 failed), 771 pairs; added_or_moved 437, unmatched_at_snapshot 164, revised 141, unchanged 29 | target relations: 148 pairs, revised 26
+ALL: 3683 pairs; added_or_moved 1564, unmatched_at_snapshot 1001, unchanged 701, revised 417 | target relations: 521 pairs, revised 63

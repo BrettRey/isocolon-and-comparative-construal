@@ -10,6 +10,16 @@ I also added verified entries to `references.bib`. Metadata was checked against 
 
 Update after library downloads: the Fahnestock books, Fahnestock 2004 "Preserving the Figure," both Harris rhetorical-figures articles, and both Das/Taboada 2018 signalling articles are now local. The RST Signalling Corpus data itself is still pending library/LDC access.
 
+Update 2026-12-08 (the guest editors' reading list): six PDFs added to `literature/isocolon-rhetoric/`, each with a `.md` version.
+- `green_crotts_2020_towards_automatic_detection_antithesis`
+- `green_2021_antithesis_environmental_science_policy`
+- `green_2023_antithesis_contrastive_relations_argumentation`: the PDF reads *Argument & Computation* 14 (2023): 1–16; the `references-local.bib` entry has 2022.
+- `kuehn_mitrovic_granitzer_2023_german_wiktionary_wordnets_antithesis`
+- `kuehn_saadi_mitrovic_granitzer_2024_antithesis_detection_pipeline`
+- `mann_thompson_1988_rhetorical_structure_theory`
+
+The Fahnestock 1999 PDFs have no text layer, so their earlier `.md` files were empty stubs. They're being replaced with OCR text, which has no page numbers.
+
 ## Best local/shared holdings already present
 
 - `zeldes2017-gum-corpus.pdf` and `.md`: core citation for GUM.
