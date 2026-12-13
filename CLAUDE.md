@@ -16,10 +16,10 @@ This LaTeX project requires **XeLaTeX** (not pdfLaTeX) due to the Charis SIL fon
 
 ```bash
 # Full build sequence
-xelatex main.tex
-biber main
-xelatex main.tex
-xelatex main.tex
+xelatex isocolon-and-comparative-construal.tex
+biber isocolon-and-comparative-construal
+xelatex isocolon-and-comparative-construal.tex
+xelatex isocolon-and-comparative-construal.tex
 
 # Or use automated build
 make              # Full build
@@ -33,7 +33,7 @@ The multiple runs are necessary to resolve all cross-references and citations.
 
 ```
 Isocolon_and_Comparative_Construal/
-├── main.tex                  # Main document
+├── isocolon-and-comparative-construal.tex  # Manuscript (never main.tex: canon meaningful-file-names-not-main)
 ├── references.bib            # Bibliography
 ├── .house-style/             # House style snapshot
 │   ├── preamble.tex         # LaTeX preamble

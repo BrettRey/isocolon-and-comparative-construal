@@ -4,7 +4,7 @@
 # Configuration
 LATEX = xelatex
 BIBER = biber
-MAIN = main
+MAIN = isocolon-and-comparative-construal
 OUTDIR = .
 
 # Targets
