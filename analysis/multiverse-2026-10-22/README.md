@@ -40,7 +40,7 @@ The length-profile reference for the paper's specification is 0.11 points for an
 2. **Sub-unit matches don't rescue it.** The baseline-adjusted best constituent gives +0.18 [−1.10, 1.47]. In the fake data, exact sub-unit matches in a tenth of pairs shifted this score by about 2.2 points, and the interval here excludes a shift that large. Looser or rarer sub-unit matches can't be ruled out.
 3. **Neither do the boundary corrections from the call.** Extending units with attribute clauses, or to their sentence boundaries, leaves the antithesis estimate near zero, as the equal rates of truncation predicted.
 4. **The broad family's effect holds across the multiverse.** It's positive under every rule (1.7–4.6 points over the reference). It's smallest for sentence-bounded spans, whose added material dilutes the comparison, and largest for the constituent rules.
-5. **What's left is the opposition coding.** The remaining explanation needs the coded sample. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+5. **What's left is the opposition coding.** None of these rules separates oppositions resting on conventional antonyms from oppositions the text constructs. That split, the explanation motivated by Justeson and Katz and Jeffries (`correspondence/meeting-2026-10-22/antonymy-sources.md`), needs the coded sample.
 
 Not done here: posterior predictive checks. They belong with the Bayesian models of the coded sample. The corpus-wide arms use the paper's least-squares estimator so that the results stay comparable with the paper.
 
@@ -52,11 +52,11 @@ The near-zero result above compares antithesis with all other relations. Gelman 
 
 ## Chiastic pairs (added 2026-10-23)
 
-Prompted by Harris (2026: 119-120, 124), whose corrective chiasmi (*X in terms of Y, not Y in terms of X*) build opposition from swapped words in parallel form. `chiasm_check.py` flags a pair when two distinct content lemmas (`CONTENT_UPOS`, minus *be*, *have*, *do*) occur in both units in opposite orders; output in `chiasm_check.txt`. Exploratory, not part of the registered grid.
+Prompted by Harris (2026: 119-120, 124), whose corrective chiasmi (*X in terms of Y, not Y in terms of X*) build opposition from swapped words, not antonyms, in parallel form. `chiasm_check.py` flags a pair when two distinct content lemmas (`CONTENT_UPOS`, minus *be*, *have*, *do*) occur in both units in opposite orders; output in `chiasm_check.txt`. Exploratory, not part of the registered grid.
 - Flagged: antithesis 6 of 358; contrast 3 of 268; list and disjunction 18 of 1,888; all other relations 0.6%.
 - Read by hand, 2 of the 6 antithesis pairs are genuine corrective chiasmi (GUM_academic_epistemic row 5042, *not enhanced through their publication by Elsevier, but rather the legitimacy of Elsevier's publications was diminished*; GUM_textbook_sociology row 15163, *a culture by its own standards rather than ... one's own culture*). One is borderline (GUM_whow_procrastinating 17646, *take the dog for a walk* / *walk the dog*). Three are word-order accidents (fronting, a passive, a replacement with *instead*).
 - So the route is attested in the label but rare (about 2 of 358), and it can't account for the label-level null. The detector's precision is low, so a covariate for the coded sample needs a hand check of flagged items.
-- Round-2 sample: [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+- Round-2 sample (`rater_app/responses/round2_key.tsv`): of the three, only the sociology pair is in it, as R2-008 (batch 1, matched on doc and token ranges 955-962 / 963-975). No change to the coding page or the coders' instructions: naming the route to them would point at the prediction.
 
 ## Contrastive-frame markers (added 2026-10-23)
 

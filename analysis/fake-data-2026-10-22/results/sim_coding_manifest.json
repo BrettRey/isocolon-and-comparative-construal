@@ -1,0 +1,43 @@
+{
+  "script": "sim_coding.R",
+  "replicates_per_cell": 200,
+  "seed": 20261022,
+  "cores": 10,
+  "inputs": {
+    "cache/aa_pool.tsv": "0b799073471e98da87126e509749ed8ee025ce2f0edd62e82adefe8d9aadfe0b"
+  },
+  "sha256": {
+    "sim_coding.R": "87702ffe429355aa51e28938651e32947d99e0d93fca00da9d381dd12feebbb2",
+    "results/coding_summary.tsv": "caa3fab727ec02cb05c65093c19e741f34ddde41bab2a954f5c5ff0e382d945a",
+    "results/coding_draws.tsv": "4b0cec72fd1412693bef8cd5b01bb79b3b67700898a3900facec8f26cd21dee8"
+  },
+  "settings": {
+    "sizes": [
+      33,
+      65,
+      98,
+      130
+    ],
+    "coders": {
+      "good": [
+        0.9,
+        0.9
+      ],
+      "weaker": [
+        0.8,
+        0.85
+      ]
+    },
+    "adjudicator_accuracy": 0.8,
+    "genre_sd": 0.5,
+    "p0": [
+      0.2,
+      0.4
+    ],
+    "beta": [
+      0,
+      0.5,
+      1.0
+    ]
+  }
+}

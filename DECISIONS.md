@@ -118,9 +118,9 @@
 
 2026-10-22 -- Next coding round: Cathal and Rency choose how many items to code (Brett). To keep any stopping point usable, items come in one fixed random order shared by both coders, in batches of 50 that each repeat the design (same mix of antithesis and control pairs, same spread of balance scores); coders work in order and answer "can't decide" instead of skipping; one batch is the minimum. Agreement is computed on the items both coded. The 40 calibration pairs are excluded from the draw. Recommended by Claude, confirmed by Brett ("I'll do as you suggest"): he doesn't code as a primary coder (he knows the label and hypothesis and chose the items); he trials the new page on 10 to 15 items before release and adjudicates disagreements the coders can't settle, recorded as adjudications.
 
-2026-10-22 -- Three choices settled after the call, including the analysis specifications for the coded sample. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-22 -- Three choices settled (Brett: "go with your recommendations on all three"). (1) The 40 calibration codes are a pilot. They won't be recoded; they're reported as the round that exposed the span ambiguity, the two senses of "parallel", and the coders' knowledge of the label. This closes the question of which span rule governs them. (2) Attribute clauses: the primary extension adds only elaboration-attribute clauses not separated from the unit by a comma; adding the comma-separated ones as well is a sensitivity variant. (3) The grid of specifications, fixed before any results. Corpus-wide, four span rules applied to all 17,912 pairs: eRST units as annotated (primary); units plus attribute clauses; the unit's sentence; and the best constituent pair of at least two words, with prepositions, coordinators and punctuation trimmed from its edges, scored as observed minus the mean best match against units of similar length from the same document. Each is reported for the composite score and for length and syntax separately, using the main analysis's comparison and document-clustered intervals. Within the coded sample, three opposition criteria (any opposition; opposition presented as a contrast; antonymous opposition presented as a contrast, the strict version), each crossed with the same span rules and reported as weighted counts with intervals, without models. Form is never a coded criterion.
 
-2026-10-22 -- The analysis workflow for the new coding (fake data, multiverse) and what the fake-data step asks. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-22 -- The new analysis follows the portfolio's Gelman workflow (canon `what-would-gelman-do`; Brett: "this is a regular Gelman workflow, including fake data, and multiverse"). Order: fake-data recovery before any real-data run, extending `scripts/fake_data_simulation.py`; prior predictive checks; fits; posterior predictive checks; every arm of the fixed grid reported side by side. Fake data has to answer two questions first. (a) Do the span rules, and the best-constituent score with its baseline, recover a planted sub-unit parallelism effect, and stay at zero when nothing is planted, given that antithesis units run slightly longer? (b) How precisely do 50, 100 and 200 coded items recover a planted difference in balance between canonical and constructed opposition? That replaces the back-of-envelope precision figures given earlier. Correction to the grid entry above: the coded sample gets multilevel models (partial pooling over documents, genres and coders), with raw counts as descriptives, not "counts without models". Because the sample is drawn by balance score, the coded properties are modelled given balance and poststratified to the 358 pairs, not weighted.
 
 2026-10-22 -- Operational definitions of the span rules, fixed before any results are computed (they are part of the grid). (1) eRST units: as in `gum_erst_adjacent_isocolon_scores.tsv`, rescored with the production formula. (2) Attribute extension: add to a unit every EDU that the DISRPT `.rels` files (all rows, not just the adjacent-pair file) attach to it as `elaboration-attribute` with the unit as head (`1<2`: unit2 is the satellite of unit1; `1>2`: the reverse). The primary arm excludes a satellite when the head unit's text ends with a comma or the satellite's begins with one; the variant includes those. (3) Sentence-bounded extension: the earlier unit runs back to the start of its sentence and the later unit forward to the end of its sentence, with the boundary between them unchanged. A plain "the unit's sentence" would compare a sentence with itself whenever both units share one. (4) Best constituent pair: candidates are dependency subtrees clipped to the unit and contiguous, with ADP, CCONJ, SCONJ and PUNCT trimmed from both edges, at least two words after trimming, plus the whole trimmed unit; the score is the highest production-formula score over all candidate pairs. Its baseline is the mean best score of each unit against K = 10 units from the same document whose length is within one word of its partner's, in both directions. If fewer than 3 such units exist, the window widens to two words, then to same-genre units from other documents, and every fallback is counted. The adjusted score is observed minus baseline. Estimator for fake-data checks: the main analysis's controls and document fixed effects, rank-aware least squares, and document-clustered standard errors using the actual rank. Length controls use each specification's own unit lengths (the eRST units for rules 1 and 4). Logged by Claude Opus 5.5 under the workflow Brett approved ("proceed").
 
@@ -132,7 +132,7 @@
 
 2026-10-22 -- Smooth length adjustment dropped from the grid. Splines in each unit's log word count plus their product failed the fair fake-data test (`analysis/fake-data-2026-10-22/results/spline_null_summary.tsv`): +0.43 points of bias on eRST units under the exact-length null, worse than the paper's two log-length terms. The length score depends on the exact ratio of the two lengths, which smooth terms in each length don't track. The grid keeps the paper's controls and joint length bins, and reports every estimate beside its length-profile reference (no-effect pairs sampled to the target's exact length profile).
 
-2026-10-22 -- Corpus-wide multiverse run on real data and what it leaves for the coded sample. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-22 -- Corpus-wide multiverse run on real data (`analysis/multiverse-2026-10-22/README.md`; not committed). It reproduces the paper (antithesis 0.41; broad family 4.16 [3.57, 4.75]; syntax part 7.70). Adversative-antithesis stays near zero under all six span rules and both length adjustments (−0.61 to +0.41 points; every interval spans zero). The baseline-adjusted best constituent gives +0.18 [−1.10, 1.47], which excludes the shift that exact sub-unit matches in a tenth of pairs produced in fake data (about 2.2), so sub-unit antitheses don't explain the near-zero result unless they are looser or rarer than that. Attribute and sentence extensions don't move it either. The broad family stays positive throughout (1.7–4.6 points over its reference). The length-profile reference for the paper's specification is 0.11 points for antithesis and 0.26 for the broad family. Remaining explanation to test: canonical versus constructed opposition, which needs the coded sample. The paper's antithesis interval should be the document-clustered one ([−0.65, 1.47]), not the atlas's plain OLS one; that's a manuscript change for Brett to approve.
 
 2026-10-22 -- Round-2 coding page built and published privately (https://claude.ai/artifact/Ua7BdCTcMC2cPpYyfUbzD6; builder `rater_app/build_round2.py`, template `rater_app/round2_template.html`; private key `rater_app/responses/round2_key.tsv`, ignored by git). Sample: 130 adversative-antithesis pairs from the 292 that are neither calibration pairs nor Reddit (Reddit excluded because the corpus doesn't redistribute it), spread evenly over balance quintiles. The 70 controls are 25 adversative-contrast, 25 adversative-concession and 20 from relations outside the broad family. Four batches of 50 with the same mix, shuffled within each batch, in one fixed order with neutral ids (R2-001 to R2-200). Three pairs whose units couldn't be located in context were replaced. The page shows no labels and no hypothesis. Questions: is there an opposition; the two terms; where the opposed terms sit (wording changed from "where the figure sits", so that coders judge a property, not a figure); opposites on their own or only in context; how the opposition is used (Jones et al.'s functions in plain words); then the overall classical-antithesis call, with no definition. Form is never asked about. Saving: browser storage, Copy my codes and Save as file on every view. Each coder's answers also go to their own space on the page (rules: only the coder and the owner read it) when they're signed in with write access. Under the platform's rules that means being invited by email as Editors with no public link. With a public link, coders save in the browser only. Brett decides at sharing time.
 
@@ -142,11 +142,11 @@
 
 2026-10-22 -- Clarification to the trial entry: Brett left question 6 blank on purpose ("I'm not a rhetorician"), so it shows nothing about the page's layout. The nudge stays, because for Cathal and Rency an unanswered overall call would remove the comparison the round is built on (property codes against expert recognition).
 
-2026-10-22 -- Why question 6 carries no definition. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-22 -- Question 6 stays undefined (Brett agreed). It reads "Overall, is this a classical antithesis, as you see it?" (Brett's wording), with the note "There's no definition here on purpose". Each coder is asked once, before batch 1, for a sentence or two on what they count as a classical antithesis. It's saved with their codes (export line `# working_definition`; the index document in the page store), so we can check whether each coder's calls follow their own definition and compare the definitions with Rhetoricon's and Fahnestock's. Reason: a definition on the page would turn question 6 into a restatement of questions 1–5 and remove the test of whether the property codes predict expert recognition. Page version 4; sample and order unchanged. The email draft now carries the page link and the save-at-end-of-session instruction.
 
 2026-10-22 -- Question 6 wording changed to "Overall, is this a classical antithesis, as you understand the term?" (Brett's alternative, preferred over "as you see it": it points the coder to their own sense of the term, which is what the working-definition box records, and doesn't read as a request for an impression of the item). Page version 5.
 
-2026-10-22 -- C&F abstract v1 drafted; framing of the C&F paper. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-22 -- C&F special-issue abstract drafted (`submission/cf-special-issue-2026/abstract-draft-2026-10-22.md`, 489 words of body; venue record beside it; not committed, and `submission/` isn't ignored). Proposed, for Brett to decide: two papers. This manuscript goes to a rhetoric journal. The C&F paper asks what status antithesis has once the contrastive constructions (*X not Y*, *X instead of Y*, *more X than Y*) are separated from the figure, with the round-2 coding as its new evidence. Proposed authors Reynolds, Twomey and Luan, to confirm; credit isn't settled. Corpus-awareness adjudications: `constructions-causal-mesoscales` deferred (it asks where stable form–function mappings live, at a different grain); `cxg-chunking-feature-selection` irrelevant; property-cluster framing adopted from the HPC programme, glossed for constructionists in plain words.
 
 2026-10-22 -- Read the 2026-10-21 shared discussion ("Gelman Analysis Definitions"; saved copy `correspondence/followup-2026-10-21/shared-discussion.json`); today's analysis had used only its README. Three consequences. (1) The length fork is two estimands, not an artifact correction. Joint length bins fix length balance, so that arm estimates syntax and recurrence given the lengths. A size-only arm (flexible in log mean length, imbalance free) is needed for overall balance, and the "length-profile reference" results should be read in that light. (2) eRST annotates antithesis and concession as nucleus–satellite (`_r`) and contrast as multinuclear (`_m`), checked in the relation files. Nuclearity is therefore a competing explanation for the antithesis result, named in the abstract; the round-2 within-label comparison holds it constant. (3) The claim that syntactic parallelism carries most of the 4.2 depends on the adjustment, so the abstract doesn't make it. Other recommendations in that discussion remain open: a common relation-factor model with derived contrasts, measured coordination, comparable-set coding across relations, and the lexical-score description mismatch.
 
@@ -163,25 +163,45 @@ The build is clean. Pushing `main.tex` still waits for both to agree to authorsh
 
 2026-10-22 -- Co-authorship treated as agreed (Brett: "I think the co-authorship is implicit/agreed"), so the hold on pushing `main.tex` is lifted. Open but not blocking: Cathal's affiliation for the byline, and whether the author order matters to Cathal or Rency.
 
-2026-10-22 -- C&F abstract v2. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-22 -- C&F abstract v2 (`submission/cf-special-issue-2026/abstract-draft-2026-10-22-v2.md`, 498 words of body) after a review from five standpoints (`abstract-review-2026-10-22.md`). Main changes:
+- reports the direct contrast (antithesis 3.3 points below the rest of the comparison family, [2.0, 4.6]) instead of setting a positive estimate against a null one;
+- describes eRST relations as coherence relations (Harris et al. 2018: 156);
+- recasts the dichotomy as two routes to opposition: grammatical frames, against parallel phrasing anchored by a conventional pair (Fahnestock 2004: 119, 127);
+- marks the entrenchment mechanism as a candidate, not a finding;
+- adds the third outcome;
+- closes in Harris's collocation terms.
+Cathal's byline affiliation is set to Maynooth University, from his CV on maynoothuniversity.ie ("Lecturer, Music and its Sources (Maynooth University), 2025–present"); to confirm with him.
 
-2026-10-22 -- Blinding rule for the C&F abstract. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-22 -- Blinding: the C&F abstract states the prediction that round 2 tests (question 4 asks whether the opposed words are opposites outside the sentence), so it isn't shared with Cathal or Rency until their coding is done. If they need it earlier, they get a version cut down to the design. Their general aim is already known to them as co-authors (the 22 October email said the round tests whether the kind of opposition goes with balanced form). The direction of the prediction isn't. Raised by a side agent; adopted.
 
-2026-10-23 -- Harris (2026) read and added to `references-local.bib`; corpus-awareness adjudication. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-23 -- Harris (2026, *C&F* 18(1): 100-138) obtained (filed in `literature/isocolon-rhetoric/`), read in full, and added to `references-local.bib` as `harris2026RhetoricalSchemesChiasmus`. Notes 9-17 in `correspondence/meeting-2026-10-22/source-lessons-harris-lawrence.md`. Corpus-awareness adjudication:
+- adopted: his collocation/colligation framing (pp. 105, 109, 112, 114) for the abstract's closing question; his call for corpus research across genres (pp. 125-126) and his naming of antithesis as an under-studied figure (p. 125) as the abstract's fit with the issue;
+- adopted as candidates only: his stickiness and priming mechanisms (pp. 104, 126), which he asserts without testing, beside Justeson and Katz (1991: 13);
+- deferred, Brett to decide: he classes antithesis as a trope, not a scheme (pp. 128, 131), against the abstract's "status of a scheme"; and his isocolon is prosodic, with word count under parison (pp. 112, 130), against the manuscript's use of isocolon for length (`main.tex` lines 43, 248);
+- deferred: an automatic antimetabole flag for the coded-sample models (his corrective *X, not Y* chiasmi build opposition in balanced form without antonyms, pp. 119, 124). If adopted, log it before the codes arrive.
 
-2026-10-23 -- C&F abstract v3. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-23 -- C&F abstract v3 (`submission/cf-special-issue-2026/abstract-draft-2026-10-23-v3.md`, 499 words of body) after reading Harris (2026). Brett approved "figure" for "scheme" ("ok, draft it"), since Harris classes antithesis as a trope (pp. 128, 131). Changes: the opening sets Fahnestock's definition (form part of the figure) against Harris's (trope plus collocating schemes); Harris's call for corpus research across genres (pp. 125-126) and his remark that antithesis is understudied (p. 125) give the fit; swapped-word reversal is named as a third route to opposition (pp. 119-120), without a corpus count, because the detector's recall is unknown; the first outcome is restated as the trope collocating with parison under a lexical condition. The prediction itself is unchanged. The blinding rule still holds.
 
 2026-10-23 -- Reopened: "figure" for "scheme" in abstract v3. The call (Harris and Nir) lists antithesis among the schemes (it asks how "epanalepsis, antithesis, and others" might work as schemes) and centres on "the figures of form rather than the tropes", while Harris (2026: 128, 131) classes antithesis as a trope. The v3 recommendation was made from the article alone, without rechecking the call. The disagreement is now put to Randy as a question in an informal fit note (`correspondence/2026-10-23-harris-fit-query.md`, draft, not sent). The title waits on Brett.
 
 2026-10-23 -- GPT Pro review of abstract v3 triaged (`submission/cf-special-issue-2026/review-gptpro-2026-10-23-triage.md`). Verified against the sources: v3 misattributes Fahnestock (2004: 127) ("with or without parallelism"; p. 127 supports only that the replacement relation can take isocolon and parallelism; v2 had it right), and "most labelled antitheses use contrastive constructions" had no source since v1. New exploratory count: 277 of 358 antithesis pairs contain a negator, *instead*, *rather than* or *than*, against 15% of other pairs (`analysis/multiverse-2026-10-22/frame_markers.txt`). The review's sampling-weights point was already covered by `sim_coding.R`. Reframing the opening and closing, the title, and three analysis-plan additions wait on Brett.
 
-2026-10-23 -- Coded-sample analysis plan: additions fixed before any round-2 codes are examined. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-23 -- Coded-sample analysis plan, additions fixed before any round-2 codes are examined (Brett: "agree with all three. go"; this session has not looked at Cathal's or Rency's round-2 codes). Owner: Brett; drafted by Claude Opus 5.5 after a GPT Pro review (`submission/cf-special-issue-2026/review-gptpro-2026-10-23-triage.md`).
+- Primary prediction, refined: among pairs with comparable contrastive constructions, oppositions between conventional antonyms (Q4 "opposites in general") are more balanced than oppositions set up in context (Q4 "only here"). The comparison that ignores construction type is reported too.
+- The prediction must hold on length and syntax without the lexical-recurrence component, as well as on the composite, because the candidate mechanism (Justeson and Katz 1991: 13) concerns repeated words.
+- Balance is also scored on the constituents containing the coders' opposed terms (Q2), not only on whole units, so the automatic measure is tied to the scale the coders identify.
+- Construction type is coded from the text by marker (negation, *instead*, *rather than*, *than*; `analysis/multiverse-2026-10-22/frame_markers.py`), and word reversal by `chiasm_check.py` with a hand check of each flag (R2-008 is the one confirmed case in the sample).
+- The coders' classical-antithesis judgment (Q6) is treated as partly a judgment of parallelism. Its correlation with balance partly validates the score and isn't an independent test of the prediction.
+- Prevalence estimates keep the balance-quintile weights already used in `analysis/fake-data-2026-10-22/sim_coding.R`.
 
-2026-10-23 -- C&F abstract v4 and its title. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-23 -- C&F abstract v4 (`submission/cf-special-issue-2026/abstract-draft-2026-10-23-v4.md`, 489 words, 500 with the title; no reference list). Title *When opposition takes parallel form: Conventional antonymy, contrastive constructions, and antithesis* (from the GPT Pro review; Brett agreed), which also settles the open scheme/figure title question. The opening asks under what conditions opposition takes parallel form; Fahnestock and Harris are two descriptions, not rival predictions; Fahnestock (2004: 127) cited only for "can take parallel form"; the p. 119 mechanism is cut for length; the closing lists what constructional accounts would have to explain instead of ruling them out. Blinding rule unchanged.
 
-2026-10-23 -- Two operational details of the coded-sample plan. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-23 -- Two operational details of the coded-sample plan, fixed before any round-2 codes are examined (from GPT Pro's second pass on v4):
+- **Local spans.** Coders give the opposed terms (Q2); a fixed rule, not the coders, sets the span around each term, identically for conventional and context-set oppositions. Primary: the clause containing the term (the dependency subtree of the nearest clausal head above the term's head token, cut to its discourse unit). Secondary: the phrase (the subtree of the term's head token). A term that covers its unit uses the unit. Scoring bare terms (*hot* / *cold*) would make length and category match almost automatically, so that isn't a measure. The rule is coded before the codes are opened.
+- **Construction markers are proxies.** A *not* in a unit needn't frame the coded opposition. Before relying on the markers, hand-check a seeded random sample of 40 marked antithesis pairs for whether the marker scopes over the opposition, and report that accuracy. Sensitivity analysis: use the coders' Q5 answers ("rejected", "scale") as the construction indicator instead.
+- Prevalence weighting is already in the plan (balance-quintile weights, entry above).
 
-2026-10-23 -- Fake-data coding check rerun for the v4 analysis. [Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.]
+2026-10-23 -- Fake-data check (b) rerun for the v4 prediction (`analysis/fake-data-2026-10-22/sim_coding_v4.R`, README section of the same date). Adjusting for construction type and using length+syntax instead of the composite barely changes precision or power, so v4's prediction stands as stated: one common effect of conventional antonymy within construction types, not separate estimates per construction. The sample-size conclusion is unchanged: the test needs three or four batches of coding (98-130 antithesis items) to detect a large effect, and a moderate one may be missed even at 130. The abstract's "130 antithesis pairs" holds only if both coders do all four batches; set the number at submission from the batches actually done.
 
 2026-10-23 -- Plain vs clustered intervals checked (`analysis/clustered-atlas-2026-10-23/`). Recomputing the relation atlas with document-clustered intervals changes no conclusion the manuscript draws: only 3 of 120 label-by-outcome estimates change on crossing zero, all lexical-subscore estimates for labels the manuscript doesn't discuss. The manuscript already says its tables use clustered intervals, so the atlas script is the odd one out. Switching `scripts/relation_effect_atlas.py` to clustered intervals waits on Brett.
 
@@ -452,3 +472,204 @@ Until then, no balance estimate uses the model-only codes, including Jev's 16,37
 2026-11-28 -- *Constructions and Frames* abstract submitted (Brett: "sent with CC"). It was v12, sent to Randy Allen Harris and Bracha Nir with Cathal and Rency in Cc, with a PDF set in the house style (`submission/cf-special-issue-2026/Reynolds-Twomey-Luan_CF-abstract.{tex,pdf}`, with a reference list from the project bibliography). The email is in the ignored `correspondence/2026-11-28-submission-to-guest-editors.md`. This meets the condition in point (g) of the 2026-11-22 entry: codes may be joined with labels and scores once Brett creates `analysis/coded-sample-2026-11-26/JOIN_ALLOWED`. It hadn't been created when this was logged.
 
 2026-11-28 -- Ship gate overridden for this commit (decision owner Brett, who chose "Override" when asked in the session; carried out by Claude Code, claude-opus-5-5). `build-integrity` was stale and `house-style` had never run. Both are overridden with the reason "manuscript unchanged since the last ship; this commit is analysis scripts, fake-data results and log entries". `make` built `main.pdf` cleanly (25 pages) before the commit. Also on Brett's choice, two items are kept out of the public repository and added to `.gitignore`: Astra's raw review of the form-test model (`analysis/fake-data-2026-11-27-panel/reviews/`) and `HANDOFF-TO-ASTRA-2026-11-27.md`.
+
+2026-11-28 -- Join allowed and the registered coded-sample analysis started. Brett created `analysis/coded-sample-2026-11-26/JOIN_ALLOWED` at 18:56 Toronto, after the abstract was submitted (point (g) of the 2026-11-22 entry). Claude Code (claude-opus-5-5) then ran the module as committed at `b449ac4`.
+- **Inputs:** both coders' clean files, with the coders' comment rows (working definition, general comment) dropped. That leaves 200 rows per coder.
+- **Run script:** `run_registered.R`, new, which only calls the registered functions with the registered settings.
+- **Outputs:** the ignored `analysis/coded-sample-2026-11-26/run-2026-11-28/`, with a manifest of file hashes.
+- **Checks before any fit:** the codes alone reproduce the two figures stated before the join (conventional antonyms named by either coder in 21 of the 200 pairs; the same opposition answer on 123). The scorer's `pairs.tsv` matches the fake-data cache except for the WordNet unit flag, which was sealed until now.
+- **Scope of this run:** only Cathal's and Rency's codes. The LLM-panel codes and Jev's codes aren't read against balance, labels or strata, because their models aren't fixed yet. That scope was Claude's proposal; Brett hasn't ruled on it.
+- **Results:** none are recorded here. The protocol requires that the adjudicator, once found, hear no results, and this file is public.
+
+2026-11-28 -- Scope of the join, for now (Brett: "keep them out for now; ignored folder for now"). (1) The LLM-panel codes and Jev's codes stay out of the joined analysis until their models are settled. (2) Results of the registered coded-sample run stay in the ignored `analysis/coded-sample-2026-11-26/run-2026-11-28/` and don't go into tracked files yet.
+
+2026-11-28 -- The registered coded-sample run finished: 6 primary, 92 sensitivity and 18 exploratory fits, about four minutes in all. Every fit had R-hat at or below 1.008 and no divergent transitions, so none was refit or flagged under the convergence rule. R also printed four warnings of low bulk and tail effective sample size, from fits it didn't name; the registered rule doesn't cover ESS. Results are in the ignored `analysis/coded-sample-2026-11-26/run-2026-11-28/` (Brett: "ignored folder for now") and aren't recorded here.
+
+2026-11-28 -- Coders appear as "Coder 1" and "Coder 2" in the figures and reading guide of the registered run, and will in the paper (Brett: "replace the names with something else in a way that's retrievable but not included in the paper"). The labels were drawn at random on 2026-11-28, so they follow neither author order nor initials. The key is in the ignored `analysis/coded-sample-2026-11-26/run-2026-11-28/coder_key.tsv`, and the plotting code reads the labels from it, so no name appears in the code or the figures.
+
+2026-11-28 -- A terms-only check is added after the join (Brett: "we should add the check"). Raters judge each named term pair with no sentence, so balance can't reach their answers. The design is in `analysis/coded-sample-2026-11-26/TERMS-ONLY-CHECK.md`. Its analyses were fixed before any judgment is collected, and its fake data run before collection. It's reported as added after the results, beside the registered analysis, whatever it shows.
+- **The analyses:** the test with terms-only classes in place of each coder's question-4 answer, and a direct test of whether balance moves a coder's question-4 answer beyond what the terms alone predict.
+- **Who rates:** not yet decided.
+
+2026-11-28 -- Raters for the terms-only check: two people Brett will find (Brett: "I could find two people to do this"). They need no rhetorical training: fluent speakers of English who haven't read the 200 passages, the prediction or any result. They work independently, with the wording the coders and the model panel had.
+
+2026-11-28 -- Model panel step 2 (terms alone) started for Muse and Claude, as approved on 2026-11-27 (decision 5). Brett: "we should get the models to do it too, no?"
+- **What was sent:** the frozen step-2 prompt, on 453 distinct term pairs in 10 batches of up to 50. The pairs are the coders' named terms plus the terms Muse and Claude named in step 1.
+- **Astra:** its step 1 and step 2 run by Brett's hand. Its terms are added later through the same incremental build.
+- **Scope:** this collects judgments only. Model codes stay out of the joined analysis until their models are settled (Brett, 2026-11-28).
+- **The human raters:** they get the same question.
+
+2026-11-28 -- Terms-only rater instructions: include the extra worked examples, kept to unmistakable cases (Brett: "include them, kept to unmistakable cases"). The examples are *alive* / *dead*, *up* / *down* and *open* / *closed* as opposites, and *a cup of tea* / *the river* and *Tuesday* / *happiness* as context. None appears among the coders' terms. The question, its three answers and the coders' original examples stay word for word. The procedure is drafted in `analysis/coded-sample-2026-11-26/TERMS-ONLY-RATERS.md` against Schütze & Sprouse and Schütze (2019). Which wordings the raters see is still open: Claude Code recommends both each coder's own terms and a short wording per passage, and Brett has asked about doing both.
+
+2026-11-28 -- Expert form experiment in place of the plain terms-only check (decision owner Brett: "we're recruiting experts, not participants. design 1, combined with your option 4's mix of crossed and matched passages"). Two expert raters judge named term pairs in four conditions: alone, in the passage as written, in the passage rewritten to lower balance (terms and meaning kept), and in the passage with a control rewrite. Allocation is mostly crossed between the experts, with a matched subset that estimates carryover.
+- **The model:** a many-facet item-response model, which Brett suggested ("item response theory kind of options"). Its facets are items, raters and conditions. Form sensitivity is the change between versions of an item per SD of balance, partially pooled across raters. Coders and models are linked through shared items.
+- **Design:** `analysis/coded-sample-2026-11-26/EXPERT-FORM-EXPERIMENT.md`. It's reported as added after the join, and fake data come first.
+- **Still open:** the item pool, the experts' time, and who checks the rewrites.
+
+2026-11-28 -- Expert form experiment, item pool: both the 200's passages and the form test's extension pairs, linked through the experts (Brett: "use both linked through the experts"). The design goes to Fable, Astra, Neon and Muse for review before fake data (Brett: "Consult with Fable, Astra, Neon, and Muse").
+
+2026-11-28 -- Rewrites for the expert form experiment: Brett checks every rewrite for meaning, blind to which version is the original and to whether a rewrite is a balance-lowering one or a control (Brett: "yes, write that in"). He answers only "same meaning? same opposed terms?". A co-author rhetorician checks only contrast and concession rewrites he flags as doubtful on whether the relation survives. Code checks that the terms and the marker survive and that balance moves as intended.
+
+This replaces the form test's "not Brett" for this experiment. That rule came from Brett's 2026-11-22 statement that he has no expertise in rhetoric. Checking that a rewrite keeps its meaning is a semantic judgment, and blinding removes the risk from his knowing the hypothesis.
+
+2026-11-28 -- Expert form experiment restructured after the four-model review (Brett: "1 ok as you propose, but let's run it with fake data first"). Raw replies and synthesis are in the ignored `analysis/coded-sample-2026-11-26/run-2026-11-28/design/consult-20261128/`.
+- **Part 1, the main test.** Experts judge the terms alone for every passage with an opposition, and that antonymy is regressed on each passage's original balance. This is a form-free test of the writer-level link.
+- **Part 2, a separate test of readers' reactions.** Rewrites that lower balance are set against control rewrites on the same passage. It's fully crossed between the experts, with no matched subset, shown on the coders' page, and its claim is scoped to judgment given the terms.
+- **The model is corrected:** one rewrite indicator for both kinds of rewrite, with the balance-lowering rewrite against the control rewrite as the main contrast.
+- **Before any expert is asked:** both parts are sized with fake data.
+
+2026-11-28 -- Correction: Part 1 of the expert experiment is not form-free (a side agent's point, accepted by Claude Code). The experts judge terms without the passage, but whoever extracts the short pair reads the passage. Balance can therefore shape which words reach the experts, or whether a passage yields "none". Part 1 keeps form out of the judgment, not out of the extraction, and is called the terms-alone test from here on, not form-free.
+- **Fake data:** they add extraction bias, in which the extracted pair's apparent antonymy rises with balance, to show how it passes into the estimate.
+- **What the run will record:** the "none" rate and term length by balance.
+- **Measuring it:** extraction bias is measured where it can be. In the models' form test, models name their own terms on original and rewritten passages.
+
+2026-11-28 -- First fake data for the restructured expert experiment (`analysis/fake-data-2026-11-28-experts/README.md`; glmer stand-in, 400 draws per cell). No expert judgment exists. Results are reported as quantities, with no pass rules.
+- **Part 1 with two experts** estimates the writer link about as precisely as one coder's registered estimate (SD 0.25–0.6). Four raters help mainly when the link is large. Dropping the "none" passages, or counting them as "only in context", biases the estimate by about 0.03–0.17 when "none" rises with balance.
+- **Part 2 fails at the real rate of "opposites" (about 15%) at every size tried.** On items enriched to about 35% "opposites", it finds a form sensitivity of 0.6 in 61% of studies at 150 judgments per expert and 82% at 250.
+- **Awkwardness that grows with the size of the rewrite shifts the estimate one for one** (about +0.2 at no true effect), unless naturalness is measured.
+- **Next:** a Bayesian check, extraction-bias cells, and a naturalness covariate.
+
+2026-11-28 -- Follow-up fake data for the expert experiment (`analysis/fake-data-2026-11-28-experts/README.md`, `sim_experts2.R`).
+- **Extraction bias** passes one for one into Part 1's estimate (about +0.6 at 0.6 per SD), and Part 1 can't detect it. Extraction needs its own check.
+- **A noisy blind naturalness rating** removes only about a third of the awkwardness confound in Part 2 (+0.17 to +0.11) and costs precision. Matching rewrites on naturalness by design is preferred.
+- **The Bayesian fit** (brms) corrects glmer's error bars at two raters, with coverage 0.93–0.99. Part 1 with two experts has an SD of about 0.28 and detects a link of 0.5 in about 37% of studies. Part 2 at 150 enriched judgments per expert has an SD of about 0.24 and detects 0.6 in about 69%.
+
+2026-11-28 -- Three lines that gave away the registered result were reworded before any push (a side agent's catch). Two were in `analysis/coded-sample-2026-11-26/EXPERT-FORM-EXPERIMENT.md`, about the direction of the coders' link, and one in `analysis/fake-data-2026-11-28-experts/README.md`, which gave the registered posterior SDs. Brett decided results stay in the ignored run folder for now, and the adjudicator mustn't hear them. A scan of the other new files and of today's entries in this log found nothing else that reveals the direction or the numbers.
+
+2026-11-28 -- Feasibility count for a revision-history study (Brett: "yes, run the feasibility count"; `analysis/revision-feasibility-2026-11-28/README.md`). The method was eight earlier revisions sampled per page, with no participants involved.
+- **Coverage:** 79 of 81 Wikipedia, Wikinews and Wikivoyage documents in GUM. 2,682 of 3,683 pairs were matched in the collected revision.
+- **Revised pairs:** 417 (16%) have an earlier, different wording, a floor. That includes 57 in the paper's broad target family: 50 lists, 6 contrasts, 1 antithesis, no disjunctions.
+- **What it allows:** a test of whether list pairs gain balance on revision. It doesn't allow one for contrast or antithesis, the relations closest to Fahnestock's comparison claim.
+- **Not reached:** wikiHow, whose API returned HTTP 500.
+
+2026-11-28 -- Revision pilot submitted on Fir (Brett: "it could run on fir, rather than model, no?" and "fir is already connected with a job running").
+- **Material:** one median-size part (1.77 GB) of the English Wikipedia full-history dump of 2026-11-01, from the Umeå mirror. dumps.wikimedia.org withholds legacy history files from the 15th to month's end.
+- **Method:** it counts sentence rewordings that keep a contrast or comparison marker, and compares length balance around the marker before and after, with *and* rewordings as the comparison set.
+- **Where:** job 7013399 on `def-brettrey_cpu`, alongside Brett's other jobs. Design is in `analysis/revision-pilot-2026-11-28/README.md`.
+
+2026-11-28 -- Revision pilot completed (job 7013399 on Fir, 43 minutes). Coverage was one median-size part of the Wikipedia history dump: 7,925 articles, 836,788 revisions, 278,585 reworded sentences.
+- **Results:** in `analysis/revision-pilot-2026-11-28/run/RESULTS.md`, which is gitignored. Moved there on 2026-11-29 at Brett's instruction ("move it to the ignored folder then"), so that study results stay out of the public repo.
+- **Limits:** recorded in the pilot README:
+  - the measure is length only;
+  - sentences are split at the marker, not into units;
+  - all edits are pooled;
+  - *and* isn't a neutral baseline.
+
+2026-11-29 -- Revision study design fixed before results (Brett: "run the proper version on fir"; `analysis/revision-study-2026-11-29/README.md`). Brett asked for the run. The design choices below were made by Claude Code (claude-opus-5-5), with an advisor-model review, and haven't yet been reviewed by Brett. Code and validation are also Claude Code's.
+- **Sample:** 24 parts of the 2026-11-01 English Wikipedia full-history dump, one drawn per stratum of consecutive parts in page-id order (seed 20261129; `parts.tsv`).
+- **Edits:** identity reverts are removed (15-revision window). Bot, semi-automated, minor and anonymous edits are tagged.
+- **Units:** coordination (`cc` + `conj`) and adverbial subordination (`mark` + `advcl`) pairs, from Stanza 1.12.2's GUM-trained parse. Embedded clauses that GUM segments separately are trimmed out.
+- **Measure:** the registered composite, via `score_pair` in `scripts/score_gum_isocolon.py`, which isn't reimplemented.
+- **Validation on held-out GUM test and GENTLE:**
+  - the wrapper reproduces all 17,912 registered scores from gold;
+  - Stanza scores 89% unlabelled attachment;
+  - parser noise on the composite is about 0.017 SD;
+  - where the rule finds the gold units, its composite tracks the registered score at r = 0.99.
+- **Primary estimand:** per marker group, the mean per-edit change in the composite among kept, clausal pairs in non-bot edits that touch a unit, adjusted for the before-score.
+  - Groups are mapped to the paper's analysis roles. *but* is adversative (narrow target), *whereas* is contrast (narrow target), *although*/*though* is concession (contrastive control), and *because*, temporal and conditional markers are non-target.
+  - Model: lme4, with an article intercept and a cluster bootstrap over articles. A brms check runs on a subsample.
+  - No gates or pass rules.
+  - The noise floor is the kept pairs whose edit touched neither unit.
+- **Interpretation caveat:** markers aren't relations. On GUM dev, *but* pairs matched to gold units were mostly labelled concession (20), then contrast (8) and antithesis (2), so marker results get read through that label mix.
+- **Results stay in the ignored `run/` folder.**
+
+2026-11-29 -- Revision study submitted on Fir (`analysis/revision-study-2026-11-29/README.md`, "On Fir").
+- **Stage 1:** array 7093053 on `def-brettrey_cpu`, 1 CPU per part, at most 8 at once. Each task downloads its part from the Umeå mirror (compute nodes have outbound access, checked by job 7091684) and verifies its SHA-1.
+- **Stage 2:** array 7093081 on `def-brettrey_gpu`, on a 1g.10gb H100 slice, with each task starting after its stage-1 task. It's on the GPU account because the CPU account's fair share is taken by Brett's entropy jobs, and to keep one device for every part (CPU and GPU parses differ slightly: 927 against 926 pair rows on the test part).
+- **Tests:** GPU throughput was about 106 sentences a second on 8,000 GUM sentences (job 7092928).
+- **Code:** SHA-256s are in `code/MANIFEST.sha256` on Fir.
+- **Label mix over all of GUM** (`label_mix.py`): *but* pairs are concession 136, contrast 58 and antithesis 16 of 223 exact matches; *although*/*though* are concession 42 of 43.
+- **Pilot README reworded:** a side agent noted that its *but*-against-*and* comparison isn't a neutral baseline, because *and* marks lists (a target relation) and *but* mostly marks concession (the contrastive control). The point is accepted, and the limit has been added to `analysis/revision-pilot-2026-11-28/README.md`.
+
+2026-11-29 -- Brett reviewed the revision study's main choices before results (prompted by a side agent's note that he hadn't yet seen them).
+- **Kept as proposed:**
+  - per-edit change as the main measure;
+  - clause-level pairs, with phrase-level pairs analysed separately;
+  - the comparisons: *but* against *and* and *or*; *whereas* and *although* against pooled *because*/temporal/*if*; *whereas* against *although*; narrow target against non-target, with the structure confound flagged.
+- **Added:** whole-history change (first kept wording to last, chained across rewordings) as a secondary analysis.
+- **Stage 2 change:** a record index and marker positions were added to stage 2's output, before any stage-2 task ran, so that lineages can be chained.
+- **Corrected the earlier entry:** it had named Brett as the design's decision owner. He asked for the run; the design choices were Claude Code's until this review.
+
+2026-11-29 -- Revision study resubmitted with article-level sampling. Stage 1 sampled common-only rewordings (*and*, *or*, *when*, *after*, *before*, *if*) 1 in 5 per rewording, which would have broken the chains the whole-history analysis needs. Those rewordings are now kept in 1 article in 5 (hash of page id), with weight 5. That keeps chains intact, and it matches the article-level bootstrap.
+- **Cancelled:** arrays 7093053 and 7093081, about 15 minutes into stage 1. Their partial output was deleted unread.
+- **New arrays:** stage 1 is 7095325, and stage 2 is 7095326 (`aftercorr`).
+- **Code:** `stage1_extract.py` SHA-256 is 15e993a9….
+
+2026-11-29 -- Revision study analysis, before results: every estimate is reported both adjusted for the before-score and as plain mean change, and the adjusted model is also run on the noise-floor rows. The reason is a side agent's Lord's-paradox note: groups that start at different levels can show a gap after adjustment from regression to their own means alone. This is a change to `analyze.R` only, and the Fir jobs are untouched. Brett objected to the run of design corrections, so the design is now closed and nothing changes until results arrive.
+
+2026-11-29 -- Manuscript renamed from `main.tex` to `isocolon-and-comparative-construal.tex`, and the tracked PDF moved with it (`git mv`). Brett: "nothing should ever be named main.xxx". This is canon `meaningful-file-names-not-main` (2026-10-04); the project predated it.
+- **Updated:** `MAIN` in the Makefile, and the build lines in `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`.
+- **Rebuilt clean:** 25 pages, as before.
+- **Checked:** `passes.py` finds the root.
+- **Left as they are:** dated records that cite `main.tex`, namely earlier `DECISIONS.md` entries, audit manifests, `analysis/rerun-2026-10-02/renumber_main_tex.py`, and the protected-file hashes of the October follow-up.
+
+2026-11-29 -- Cathal's and Rency's parts are now in separate files (Brett: "separate out the parts that Rency and Cathal are writing"). Per the 26 November agreement, they write the framing/theory and the conclusion, each independently and then swapping, and Brett writes the methods and statistics.
+- **`sections/framing-and-theory.tex`:** Introduction; "Rhetorical figures as form-function pairings"; "From candidate form to rhetorical function".
+- **`sections/conclusion.tex`:** the Conclusion.
+- **The manuscript** pulls both in with `\input`. The built PDF's text is identical before and after the split (25 pages).
+- **Interpretation** stays in the manuscript file, because it wasn't covered by the agreement. It's Brett's call whether it moves.
+
+2026-11-29 -- Correction to the entry above: Cathal's and Rency's parts are now out of the PDF, not just in separate files (Brett: "the PDF still has their parts").
+- **In the manuscript:** the four headings (Introduction, the two theory sections, Conclusion) stay, so section numbers don't shift. Each now holds the placeholder "[To be written by Cathal Twomey and Rency Luan.]".
+- **The earlier draft text** stays in `sections/framing-and-theory.tex` and `sections/conclusion.tex`, which aren't compiled.
+- **Nothing outside their parts referred to labels in them.** The build is clean, at 21 pages.
+
+2026-11-29 -- Exploratory predictive check on Figure 1's five balance groups of the registered run, from a question Brett raised about the figure's grouped shares ("yes, do both").
+- **Method:** the two main per-coder fits were refitted with the same settings and seed. They match the saved estimates to within 1e-15. Answers were then simulated from each posterior.
+- **Test quantities:** they cover all five groups (the largest shortfall in any group, and the joint misfit), not the middle group alone. This follows Brett's point that with five small groups, one is expected to look off.
+- **Scripts:** `ppc_groups.R` and `ppc_groups_summary.py`, in the ignored run folder. Results stay there and in the figures guide. It was added after the figure was seen, and is labelled as such.
+
+2026-11-29 -- Brett decided to share the registered run's figures with Cathal and Rency ("send what you mention"). This supersedes "ignored folder for now" for these two readers only.
+- **The guide:** a shareable copy in house typography, `analysis/coded-sample-2026-11-26/run-2026-11-28/share/`, made by `make_share.py` and `build-guide.sh`. Internal notes are removed (ignored folder, adjudicator, coder-key path, file list).
+- **The email:** `correspondence/2026-11-29-figures-guide-to-cathal-rency.md`, status draft, for Brett to send from Outlook. It asks them to keep the results to themselves for now.
+- **Coder labels** stay neutral; Brett will tell them which is which if they ask.
+- **Not posted on Brett's website:** a public page could reach the adjudicator, who must hear no results.
+- **Framing:** agreed with Brett before sending; it's in the email file, which is ignored.
+
+2026-11-29 -- The figures guide was sent to Cathal and Rency (Brett: "I sent it"); the email is in `correspondence/2026-11-29-figures-guide-to-cathal-rency.md`. Brett recalls no plans for later blind tasks by either of them. The expert-experiment drafts mention a rhetorician check made blind to balance. If that design goes ahead, the checker would now have to be someone who hasn't seen these results.
+
+2026-11-29 -- Revision study jobs finished on Fir (arrays 7095325 and 7095326, done by 12:08). No stage 1 task stopped early, and stage 2 had no parse failures; every part was parsed on the same 1g.10gb MIG slice type.
+- **Coverage:** 19.5 million revisions; 1.6 million identity reverts removed; 6.8 million reworded sentences, of which 1.45 million were kept under the sampling rule. That gave 2.38 million unit-pair rows from 2.06 million distinct parsed sentences.
+- **Histories:** 938,000 lineages, 421,000 of them spanning two or more rewordings.
+- **Two small parts:** 15 (153 articles) and 21 (1,414 articles).
+- **Where things are:** outputs were copied to the ignored `analysis/revision-study-2026-11-29/run/out/`, with Fir's code manifest at `run/MANIFEST.sha256`. The analysis (`analyze.R`, 1,000 bootstrap resamples) is running; results go to `run/analysis/`.
+
+2026-11-29 -- Revision study analysed (`analyze.R`, 1,000 resamples). The results, and how they're read, are in the ignored `analysis/revision-study-2026-11-29/run/RESULTS.md`, and stay out of tracked files.
+- **Pending Brett's confirmation:** Claude Code recommends reading the result through the plain mean change rather than the registered adjusted estimand. That would be a deviation from the plan; the reasons are in `RESULTS.md`.
+
+2026-11-29 -- Revision study: the main measure is now the plain mean change per group, approved by Brett after seeing the results ("yes to both"). This is a deviation from the registered adjusted estimand, which stays beside it in every table, with the noise-floor rows.
+- **Grounds:** the adjusted measure failed its registered negative control, and its group gaps decompose exactly into starting-level differences. Four models consulted independently all recommended the change (`analysis/revision-study-2026-11-29/run/consult-20261129/`, ignored).
+- **Exploratory follow-ups, specified before running:** edit-size strata, comparison within bins of starting balance, and component scores (`analysis/revision-study-2026-11-29/README.md`, "After the results").
+
+2026-11-29 -- Revision study follow-ups run (`followup.py`; outputs in the ignored `run/followup/`; reading in `run/RESULTS.md`): edit-size strata, comparison within bins of starting balance (with the noise floor), and components. They reproduce the main analysis's row counts and plain estimates exactly.
+
+2026-12-08 -- The *Constructions and Frames* guest editors invited a full submission (email pasted by Brett on 2026-12-08, undated; saved in the ignored `correspondence/2026-12-08-guest-editors-invite-full-paper.md`). The CFP asks for 8,000–10,000 words by May 2027, with double-blind review. This meets the condition of the 2026-11-26 entry on who writes what. A reply is drafted, not sent.
+
+2026-12-08 -- Both coders' written working definitions of classical antithesis (the `# working_definition` lines of their round-2 returns) require parallel structure. So their question-6 answers follow the scheme definition.
+- **Consequence:** question-6 answers aren't tested against balance as evidence, since such a test would be circular. The registered analysis only cross-tabulates them with the relation label (`coded_fit.R`, `q6_by_label`), and the paper reports the definitions with that table.
+- **Unaffected:** the main test (conventional antonyms against opposition only in context) asks nothing about form.
+- **Origin:** raised by a side agent after the guest editors asked whether the paper takes antithesis as a trope or a scheme; checked by Claude Code (claude-opus-5-5).
+
+2026-12-10 -- Both co-authors approved the reply to the guest editors and the note to Laura Michaelis as drafted: Rency on 10 December, then Cathal (thread pasted by Brett; record in the ignored `correspondence/2026-12-08-congrats-to-cathal-rency.md`). Brett had sent them the drafts on 8 December at 17:48. Neither has been sent yet.
+
+2026-12-10 -- Both emails sent from Brett's Humber Outlook at his request ("can you do this using the outlook app?"; "go ahead with full screen"), by Claude Code using computer use, at about 16:11–16:12 Toronto.
+- **Reply to the guest editors:** reply-all to Randy Harris, Cc Rency Luan, Cathal Twomey and Bracha Nir.
+- **Note to Laura Michaelis:** Cc Rency and Cathal, by Brett's choice.
+- **Text:** as approved, in the ignored `correspondence/2026-12-08-guest-editors-invite-full-paper.md` and `correspondence/2026-12-08-note-to-laura-michaelis.md`.
+- **Discarded attempt:** an earlier reply draft came out garbled when typed in the background. It was discarded unsent and is in Humber Deleted Items.
+
+2026-12-13 -- Preregistration seal lifted (Brett: "lift the prereg seal"), by Claude Code (claude-opus-5-5) following the steps in `PREREGISTRATION-SEAL.md`. The fingerprints have been public since `e920f15` (2026-10-23).
+- **Checked:** all nine sealed files match their fingerprints.
+- **Restored in place:** the 13 entries above, two passages in `STATUS.md`, and the passages in the fake-data and multiverse READMEs, including three redactions that had no pointer.
+- **One departure:** the restored 2026-10-23 Harris (2026) entry omits a phrase naming where the PDF came from, under the PDF acquisition privacy rule.
+- **Copies:** eight sealed files are copied unchanged to `prereg/sealed-2026-10-23/`. The sealed `DECISIONS.md` has the same phrase, so whether it's published as it is or with the phrase cut (losing its fingerprint match) is Brett's decision; it stays in the ignored `sealed/` until then. The branch `sealed-2026-10-23` stays unpushed for the same reason.
+- **Un-ignored:** the held-back scripts, their summaries and the manifest.
+- **Not yet public:** as of this entry, nothing is committed or pushed.
+
+2026-12-13 -- Return date set (Brett: "add a date for follow up if there are no triggers"): Monday 11 January 2027, recorded with `pm_due.py revisit`. The triggers that bring the project back sooner, and the step on return, are in `STATUS.md` (entry of 2026-12-13). Claude Code chose the date, about a month after the 10 December emails and past the holidays; Brett can change it.
+
+2026-12-13 -- Two cuts in the published copies of the sealed files, both Brett's decision ("everything else is fine"): the phrase naming the PDF's source, and the abstract's instruction not to circulate it to Cathal or Rency.
+- **`prereg/sealed-2026-10-23/DECISIONS.md`:** the phrase naming where the Harris (2026) PDF came from is cut.
+- **`prereg/sealed-2026-10-23/abstract-draft-2026-10-23-v4.md`:** three sentences of the internal status note about circulating the draft are cut; the abstract is unchanged.
+- **Consequence:** these two copies no longer match their fingerprints; the other seven do, and the prediction can be checked in the fake-data README and `STATUS.md`. The originals stay in the ignored `sealed/` folder.
+- **Payload:** Brett approved the payload listed in the session for commit and push, without the staged rename of the manuscript and PDF.

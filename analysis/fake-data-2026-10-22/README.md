@@ -75,7 +75,31 @@ What this shows:
 
 ## (b) Coding precision
 
-[Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.] Script `sim_coding.R` and its summary are held back with it.
+Pool: the 318 antithesis pairs outside the calibration batch, with their real balance scores and genres. A pair's opposition is simulated as canonical (resting on conventional antonyms) or not, with log-odds slope β per SD of balance, base rate p0, and genre intercepts (SD 0.5). Each batch of 50 has 32–33 antithesis pairs, drawn in a fixed random order stratified by balance quintile. Two coders each judge every pair:
+- "good" coders have sensitivity and specificity 0.90 (82% agreement);
+- "weaker" coders have 0.80 and 0.85 (72% agreement, close to the pilot's 75% on semantic opposition);
+- an adjudicator settles disagreements with 80% accuracy.
+
+Model: `glmer(code ~ balance_z + (1 | genre))`, with the canonical share poststratified over all 358 pairs. 200 replicates per cell.
+
+Adjudicated codes, power to detect β at 5% (with mean estimated β in brackets):
+
+| Antithesis items (batches) | β = 1, good | β = 1, weaker | β = 0.5, good | β = 0.5, weaker |
+|---|---|---|---|---|
+| 33 (1) | unstable | unstable | unstable | unstable |
+| 65 (2) | 0.63–0.84 (0.95–1.35) | 0.59–0.78 (0.74–0.83) | 0.30–0.34 (0.48) | 0.23–0.34 (0.38–0.44) |
+| 98 (3) | 0.82–0.95 (0.83–0.91) | 0.73–0.90 (0.71–0.77) | 0.43–0.56 (0.47) | 0.34–0.44 (0.38–0.42) |
+| 130 (4) | 0.91–1.00 (0.82–0.90) | 0.86–0.97 (0.71–0.77) | 0.52–0.66 (0.44–0.46) | 0.38–0.53 (0.38–0.40) |
+
+Ranges run across base rates p0 = 0.2 and 0.4. With β = 0, the false-positive rate is 3.5–8%.
+
+What this shows:
+
+1. **One batch can't estimate the link.** With 33 antithesis items the logistic fits are unstable: replicate SDs of the slope run from 0.7 to 80 log-odds units. One batch still gives coder agreement and the rough canonical share (RMSE 0.07–0.09).
+2. **Two batches find a strong link (odds ratio about 2.7 per SD) most of the time; a moderate one (about 1.6) needs four batches or more,** and even then is found only about half the time.
+3. **Coder error weakens the estimated link.** At four batches it is shrunk about 10–18% with good coders and 23–29% with weaker ones, and interval coverage falls to 0.70–0.90. Adjudicating disagreements doesn't remove this. The real-data model should model the two coders' error rates (a latent-class arm) beside the adjudicated-code arm.
+4. **Genre pooling is often degenerate at these sizes** (25–65% of fits singular). The real-data fit should be Bayesian with weakly informative priors on the genre SD. `rstan` and `brms` are installed.
+5. **The canonical share is estimated within about ±0.07–0.10 (95%) at four batches.** With a rare category (p0 = 0.2), coder error biases it upward by about 0.02–0.035.
 
 ## Consequences
 
@@ -83,6 +107,11 @@ What this shows:
 - Tell the coders that one batch gives agreement and a rough profile, and that testing the balance link needs at least two batches each, ideally three or four.
 - Real-data models: Bayesian multilevel with priors, plus a coder-error arm.
 
-## Check (b) rerun (added 2026-10-23)
+## Check (b) rerun for the v4 prediction (added 2026-10-23)
 
-[Sealed until the round-2 coding is complete; full text in the sealed record, fingerprinted in `PREREGISTRATION-SEAL.md`.] `build_v4_pool.py` is public; `sim_coding_v4.R` and its summary are held back.
+Prompted by a side-agent note: the v4 abstract tests the antonymy link on length and syntax without lexical recurrence, among pairs with comparable constructions, and `sim_coding.R` had only checked the original, unadjusted test. `build_v4_pool.py` builds `cache/aa_pool_v4.tsv` (358 antithesis pairs: composite balance, the length+syntax part rescaled, a marker type: none / negation / *than* / *instead*-*rather than*). `sim_coding_v4.R` (seed 20261023, 200 draws per cell, 3.1 min) repeats check (b) with the outcome as length+syntax, a marker effect on opposition type (gamma 0 or -0.7 on the logit), and two models per draw: the original and one adding construction type. Summary: `results/coding_v4_summary.tsv`.
+- **The construction adjustment costs little.** At 130 antithesis items the 95% half-width goes from about 0.44 to 0.46 on the logit scale (0.63 to 0.69 at 65 items). Power drops by a few points at most; the false-positive rate stays near 0.05 in both models.
+- **Dropping lexical recurrence costs nothing at the unit level.** Length+syntax and the composite correlate at 0.99 across the 358 pairs. The distinction will matter, if anywhere, on the local spans.
+- **Sample size is unchanged.** A large effect (beta = 1 on the logit per SD of balance) is detected with power 0.83-0.99 at 98-130 items and 0.52-0.89 at 65; a moderate one (beta = 0.5) only 0.30-0.65 even at 130. One batch (33 items) is uninformative either way.
+- **Marker groups among the 318 non-calibration pairs:** negation 147, none 71, *than* 60, *instead*/*rather than* 40. Large enough for a common within-construction effect; too small for separate estimates per construction.
+- As in the original check, misclassification by the weaker coder pair pulls large effects toward zero (coverage 0.73-0.80 at beta = 1), and 30-60% of fits put the genre variance at zero. Neither is specific to v4.

@@ -50,14 +50,8 @@ submission/
 analysis/fake-data-2026-10-22/cache/
 analysis/fake-data-2026-10-22/results/*draws*.tsv
 
-# Sealed until the round-2 coding is complete (see PREREGISTRATION-SEAL.md); publish unchanged afterwards
+# Working copies of the sealed files; the published copies are in prereg/sealed-2026-10-23/ (seal lifted 2026-12-13, see PREREGISTRATION-SEAL.md)
 sealed/
-analysis/fake-data-2026-10-22/sim_coding.R
-analysis/fake-data-2026-10-22/sim_coding_v4.R
-analysis/fake-data-2026-10-22/results/coding_summary.tsv
-analysis/fake-data-2026-10-22/results/coding_v4_summary.tsv
-analysis/fake-data-2026-10-22/results/sim_coding_manifest.json
-analysis/fake-data-2026-10-22/results/coding*run.log
 
 # Kept out of the public repo (raw agent output; internal handoff)
 analysis/fake-data-2026-11-27-panel/reviews/
